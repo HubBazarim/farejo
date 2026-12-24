@@ -65,7 +65,7 @@ async function briefings(parametros) {
     grade(
       painel({ nome: b.titulo, largura: b.respostas.length ? 7 : 12, tom: "geral", corpo: markdown(b.conteudo_md) }),
       b.respostas.length > 0 && painel({ nome: "Respostas da análise", largura: 5, tom: "geral",
-        corpo: el("dl", { class: "respostas" }, b.respostas.map((r) => el("div", {}, el("dt", {}, PERGUNTAS[r.pergunta]), el("dd", {}, el("p", {}, r.resposta), el("p", { class: "nota" }, "Fontes: ", evidencias(r.evidencias ?? [])))))) })),
+        corpo: el("dl", { class: "respostas-briefing" }, b.respostas.map((r) => el("div", {}, el("dt", {}, PERGUNTAS[r.pergunta]), el("dd", {}, el("p", {}, r.resposta), el("p", { class: "nota" }, "Fontes: ", evidencias(r.evidencias ?? [])))))) })),
     b.comparacao.length > 0 && grade(quadroSinais(b.comparacao)),
     el("h2", { class: "divisor" }, "O que fazer agora"), el("div", { class: "escolhas recuo" }, botoes), cartoes,
     b.resumos.length > 0 && [el("h2", { class: "divisor", id: "materias" }, "Matéria por matéria"),

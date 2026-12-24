@@ -9,19 +9,19 @@ O que cada tela responde e a rotina da semana. A instalação está no [README](
 | Onde abrir a próxima unidade? | *Expansão* | IBGE e listas de unidades das redes |
 | Dá para confiar na ordem das cidades? | *Expansão > Firmeza do ranking* | Os mesmos dados, com outros pesos |
 | Onde a minha empresa já está e cabe mais? | *Expansão > Onde reforçar* | Clínicas por unidade própria |
-| O que está acontecendo no mercado? | *Visão Geral* | Sindan, IBGE, sites das redes, MAPA e CNPJ |
-| Quem está crescendo, e para onde? | *Inteligência Competitiva* | Sites das redes, Portal do Franchising e vagas |
-| Como duas empresas se comparam? | *Inteligência Competitiva > Comparar empresas* | Os mesmos dados, de duas a cinco empresas |
+| O que está acontecendo no mercado? | *Visão geral* | Sindan, IBGE, sites das redes, MAPA e CNPJ |
+| Quem está crescendo, e para onde? | *Concorrentes* | Sites das redes, Portal do Franchising e vagas |
+| Como duas empresas se comparam? | *Concorrentes > Comparar empresas* | Os mesmos dados, de duas a cinco empresas |
 | Quem mais manipula para animais? | Ficha da cidade | Registro do MAPA e CNPJ |
-| O que cada rede pede de quem abre uma loja? | *Inteligência Competitiva > Empresas*, na ficha | Site da rede e Portal do Franchising |
-| O que os concorrentes vendem, e a que preço? | *Portfólio e Inovação* e *Marketing* | Sites das redes e da Wedgewood |
-| O que fazem lá fora? | *Portfólio e Inovação > Exterior* | Mixlab, Wedgewood, FDA e imprensa dos EUA |
-| Que fórmulas estão surgindo? | *Portfólio e Inovação > Pesquisa e temas* | PubMed e patentes do INPI |
+| O que cada rede pede de quem abre uma loja? | *Concorrentes > Empresas*, na ficha | Site da rede e Portal do Franchising |
+| O que os concorrentes vendem, e a que preço? | *Produtos e pesquisa* e *Marketing* | Sites das redes e da Wedgewood |
+| O que fazem lá fora? | *Produtos e pesquisa > Exterior* | Mixlab, Wedgewood, FDA e imprensa dos EUA |
+| Que fórmulas estão surgindo? | *Produtos e pesquisa > Pesquisa e temas* | PubMed e patentes do INPI |
 | Que regra muda? | *Regulatório* | MAPA e FDA |
 | Que custo muda? | *Análises > Economia e setor* | Banco Central, IBGE e Comex Stat |
 | Que decisão tomar agora? | *Oportunidades* | Oito regras sobre os dados coletados |
 | Uma pergunta que não está nas telas | [Claude, com os dados do Farejo](#perguntar-ao-claude) | As mesmas contas das telas |
-| O que merece atenção primeiro? | *Visão Geral* e *Eventos > Alertas* | Nota de 1 a 5, com os motivos |
+| O que merece atenção primeiro? | *Visão geral* e *Notícias e alertas > Alertas* | Nota de 1 a 5, com os motivos |
 
 ## As telas
 
@@ -29,18 +29,25 @@ O dashboard foi feito para computador, a partir de 1280 px de largura.
 
 | Tela | O que tem |
 |---|---|
-| *Visão Geral* | Seis perguntas sobre o mercado, com conclusão, comparação, fonte e limite. Abaixo, briefing, alertas, mapa, oportunidades e dólar |
+| *Visão geral* | Seis perguntas sobre o mercado, com conclusão, comparação, fonte e limite. Ao lado, o mapa das redes. Abaixo, briefing, alertas, oportunidades e dólar |
 | *Oportunidades* | Sinais encontrados por regras, cada um com prova, ação sugerida e situação: avaliar, testar, feito ou descartado |
-| *Inteligência Competitiva* | Panorama das redes, comparação, fichas das empresas e vagas |
-| *Expansão* | Mapa, ranking, firmeza do ranking, onde reforçar, mercado por estado, método e ficha de cada cidade |
+| *Concorrentes* | Panorama das redes, comparação, fichas das empresas e vagas |
+| *Expansão* | Mapa com três camadas (cidades para investigar, lojas das redes e clínicas por unidade), ranking, firmeza do ranking, onde reforçar, mercado por estado, método e ficha de cada cidade |
 | *Regulatório* | Documentos por natureza e situação, prazos e normas citadas |
-| *Portfólio e Inovação* | Formas farmacêuticas, estudos, marcas e patentes, exterior |
+| *Produtos e pesquisa* | Formas farmacêuticas, estudos, marcas e patentes, exterior |
 | *Marketing* | O que as redes publicam e o que não pode ser lido em cada fonte |
-| *Eventos* | Lista com filtros, ficha de cada acontecimento e alertas |
+| *Notícias e alertas* | Lista com filtros, ficha de cada acontecimento e alertas |
 | *Análises* | Ciclo com o Claude Pro, tendências, economia e setor |
 | *Relatórios* | Briefings, comparação entre eles, planilhas, lotes exportados e histórico de mudanças |
 | *Fontes* | Estado de cada fonte, o que foi publicado e guardado no período e qualidade dos dados |
 | *Configurações* | Minha empresa, período padrão, alertas lidos, últimas coletas e backups e catálogo em uso |
+
+Para achar algo rápido:
+
+- **Busca**, no topo ou com `Ctrl K`. Vazia, ela mostra perguntas prontas, como "Onde abrir a próxima loja?". Com um
+  termo, procura telas, cidades, empresas, notícias e fontes. As setas escolhem e o `Esc` fecha.
+- **Mapa.** Clique em um estado para aproximar e em um ponto para abrir a cidade. A legenda liga e desliga cada grupo.
+- **Menu.** *Recolher* deixa só os ícones, e *Tema escuro* troca as cores. As duas escolhas ficam neste navegador.
 
 ## Rotina semanal
 
@@ -48,7 +55,7 @@ O dashboard foi feito para computador, a partir de 1280 px de largura.
    coletar na hora, clique em *Coletar agora*. Leva de um a três minutos.
 2. **Exportar.** Clique em *Exportar lote*, no topo de qualquer tela. O sistema escolhe até 40
    eventos ainda não analisados e inclui os panoramas de expansão, redes e câmbio. Para escolher você mesmo,
-   marque os itens em *Eventos* (até 80). O arquivo `.md` já traz as instruções, o formato da
+   marque os itens em *Notícias e alertas* (até 80). O arquivo `.md` já traz as instruções, o formato da
    resposta, os temas em alta ou em queda e o briefing anterior, para comparação.
 3. **Analisar.** Anexe o arquivo a uma conversa no Claude Pro e envie.
 4. **Importar.** Em *Análises*, cole a resposta, clique em *Conferir resultado* e depois em
@@ -59,7 +66,7 @@ Um lote que não voltou como análise não se perde: os eventos dele entram de n
 
 Os lotes já exportados ficam guardados e podem ser baixados de novo em *Relatórios > Lotes exportados*.
 
-O briefing aparece em *Relatórios*, com um resumo na *Visão Geral*, e os battlecards, na ficha de
+O briefing aparece em *Relatórios*, com um resumo na *Visão geral*, e os battlecards, na ficha de
 cada empresa. Para levar a uma reunião, use *Imprimir* no briefing, na ficha da empresa ou na da
 cidade, ou baixe os arquivos descritos em [Planilhas e battlecard](#planilhas-e-battlecard).
 
@@ -91,7 +98,7 @@ O Claude ainda pode errar ao interpretar. Confira a fonte antes de decidir. Para
 ### O que a análise responde
 
 **Cada matéria do lote vem resumida**, em duas frases, com "por que importa" e o link. Os resumos ficam no
-briefing, na lista de *Eventos*, na ficha do acontecimento e na planilha de briefings. Quando a fonte só
+briefing, na lista de *Notícias e alertas*, na ficha do acontecimento e na planilha de briefings. Quando a fonte só
 entrega um trecho ou o título, o sistema avisa ao lado do resumo.
 
 Cada recomendação traz o que aconteceu, o que mudou, quem está envolvido, por que importa, a área, a
@@ -154,7 +161,7 @@ na hora, com os dados da última coleta. O dashboard continua sendo o lugar prin
 | Arquivo | O que traz |
 |---|---|
 | Completa | Resumo executivo, leitura do mercado, indicadores e todos os assuntos, fontes e metodologia. Assunto sem dados fica sem aba e é citado na capa |
-| Eventos filtrados | Os acontecimentos com os filtros da tela *Eventos*, descritos na capa. Vai até 5.000 linhas e avisa se cortar |
+| Eventos filtrados | Os acontecimentos com os filtros da tela *Notícias e alertas*, descritos na capa. Vai até 5.000 linhas e avisa se cortar |
 | Oportunidades | Cada sinal, com prova, ação sugerida, situação e observação |
 | Concorrentes | Redes lado a lado, condições de franquia, lojas, formas, preços e vagas |
 | Expansão | Ranking com a faixa de posições, onde reforçar, estados, lojas e farmácias no MAPA |
@@ -179,6 +186,6 @@ Os mesmos dados podem ser lidos em `/api`; a documentação interativa fica em
 
 ## Vagas
 
-Nenhum portal gratuito permite coletar vagas por robô. Em *Inteligência Competitiva > Vagas*, abra uma das
+Nenhum portal gratuito permite coletar vagas por robô. Em *Concorrentes > Vagas*, abra uma das
 buscas, leia o anúncio e registre a vaga. Ela indica interesse em uma cidade e nunca é tratada
 como loja confirmada.

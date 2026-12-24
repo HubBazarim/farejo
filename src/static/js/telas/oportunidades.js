@@ -100,7 +100,7 @@ export function quadroOportunidades(d) {
   const primeiros = d.regras.map((r) => [r, d.itens.find((i) => i.regra === r.chave && i.situacao === "avaliar")]).filter(([, i]) => i);
   const emTeste = d.totais.testar;
   return painel({
-    nome: "Oportunidades para avaliar", largura: 8, tom: "geral",
+    nome: "Oportunidades para avaliar", largura: 6, tom: "geral",
     sobre: `O primeiro sinal de cada tipo.${emTeste ? ` ${plural(emTeste, "outro está", "outros estão")} em teste.` : ""}`,
     corpo: primeiros.length ? el("ul", { class: "linhas" }, primeiros.map(([r, i]) => el("li", { class: "linha-dupla" },
       el("div", {}, el("a", { href: i.destino, title: i.sinal }, resumir(i.sinal, 120)), el("p", { class: "nota" }, i.acao)),

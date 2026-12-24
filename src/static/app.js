@@ -18,6 +18,7 @@ import { telaRelatorios } from "./js/telas/relatorios.js";
 import { telaConfiguracoes, telaFontes } from "./js/telas/operacao.js";
 import { telaPrimeiraVez } from "./js/telas/empresa.js";
 import { carregarEmpresa, minha, visaoDe } from "./js/empresa.js";
+import { MENU, PERGUNTAS_FREQUENTES, telasPara } from "./js/destinos.js";
 
 const porId = (id) => document.getElementById(id);
 const conteudo = porId("conteudo");
@@ -26,20 +27,7 @@ let navegacaoAtual = 0;
 
 // --- Áreas ------------------------------------------------------------------------
 
-const AREAS_MENU = [
-  ["visao", "Visão Geral", "geral", "M3 3h7v8H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 15h7v6H3z"],
-  ["oportunidades", "Oportunidades", "geral", "M6 21V4M6 4h12l-3 4 3 4H6"],
-  ["concorrencia", "Inteligência Competitiva", "concorrencia", "M4 21V9l5-4 5 4v12M14 21V12h6v9M2 21h20M8 12h2M8 16h2"],
-  ["expansao", "Expansão", "expansao", "M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"],
-  ["regulatorio", "Regulatório", "regulatorio", "M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"],
-  ["portfolio", "Portfólio e Inovação", "inovacao", "M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.3 2h13.400a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"],
-  ["marketing", "Marketing", "concorrencia", "M4 10v4h3l9 5V5l-9 5zM19 9a4 4 0 0 1 0 6M8 14l1.5 6"],
-  ["eventos", "Eventos", "geral", "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"],
-  ["analises", "Análises", "geral", "M4 20V4M4 20h16M7 15l4-5 3 3 5-7"],
-  ["relatorios", "Relatórios", "geral", "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"],
-  ["fontes", "Fontes", "geral", "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"],
-  ["configuracoes", "Configurações", "geral", "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"],
-];
+const AREAS_MENU = MENU.flatMap(([, areas]) => areas);
 // Tela, área do menu a que pertence.
 const TELAS = {
   visao: [telaVisao, "visao"],
@@ -65,8 +53,8 @@ const ANTIGAS = { painel: "visao", concorrentes: "concorrencia", analise: "anali
 const icone = (d) => sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, sv("path", { d }));
 
 function montarMenu() {
-  porId("menu").append(...AREAS_MENU.map(([chave, nome, tom, d]) =>
-    el("a", { href: `#${chave}`, "data-area": chave, "data-tom": tom, title: nome }, icone(d), el("span", {}, nome))));
+  porId("menu").append(...MENU.flatMap(([grupo, areas]) => [grupo && el("h2", {}, grupo), ...areas.map(([chave, nome, , d]) =>
+    el("a", { href: `#${chave}`, "data-area": chave, title: nome }, icone(d), el("span", {}, nome)))]).filter(Boolean));
   const recolher = porId("recolher");
   const aplicar = (curto) => {
     document.body.classList.toggle("menu-curto", curto);
@@ -81,6 +69,24 @@ function montarMenu() {
     aplicar(curto);
   });
   aplicar(Boolean(preferencias().menu_curto));
+}
+
+function montarTema() {
+  const botao = porId("tema");
+  const aplicar = (escuro) => {
+    if (escuro) document.documentElement.dataset.tema = "escuro";
+    else delete document.documentElement.dataset.tema;
+    const nome = escuro ? "Tema claro" : "Tema escuro";
+    botao.title = nome;
+    botao.replaceChildren(icone(escuro ? "M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"
+      : "M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"), el("span", {}, nome));
+  };
+  botao.addEventListener("click", () => {
+    const escuro = document.documentElement.dataset.tema !== "escuro";
+    guardar({ tema: escuro ? "escuro" : "claro" });
+    aplicar(escuro);
+  });
+  aplicar(preferencias().tema === "escuro");
 }
 
 // --- Cabeçalho -----------------------------------------------------------------------
@@ -121,14 +127,26 @@ function montarBusca() {
   let espera;
   let pedido = 0;
   const fechar = () => { lista.hidden = true; };
+  const atalhos = () => {
+    lista.replaceChildren(el("h3", {}, "O que você quer saber?"),
+      el("div", { class: "perguntas" }, PERGUNTAS_FREQUENTES.map(([pergunta, onde, href]) =>
+        el("a", { href }, el("strong", {}, pergunta), el("small", { class: "nota" }, onde)))));
+    lista.hidden = false;
+  };
+  const telas = (termo) => {
+    const achadas = telasPara(termo);
+    return achadas.length ? [el("h3", {}, "Telas"), ...achadas.map((t) => el("a", { href: t.href }, t.nome, el("small", { class: "nota quebra" }, t.lugar)))] : [];
+  };
   const procurar = async () => {
     const termo = campo.value.trim();
     const meu = ++pedido;
+    if (!termo) return atalhos();
     if (termo.length < 2) return fechar();
     try {
       const resultado = await api(`busca?termo=${encodeURIComponent(termo)}`);
       if (meu !== pedido) return;
-      lista.replaceChildren(...(resultado.total ? gruposBusca(resultado, 3)
+      const locais = telas(termo);
+      lista.replaceChildren(...locais, ...(resultado.total ? gruposBusca(resultado, 3) : locais.length ? []
         : [el("p", { class: "nota" }, "Nada encontrado nos dados coletados.")]),
       resultado.total > 0 ? el("a", { href: `#busca?termo=${encodeURIComponent(termo)}` }, "Ver todos os resultados") : "");
       lista.hidden = false;
@@ -137,7 +155,7 @@ function montarBusca() {
     }
   };
   campo.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(procurar, 220); });
-  campo.addEventListener("focus", () => { if (campo.value.trim().length > 1) procurar(); });
+  campo.addEventListener("focus", () => { procurar(); });
   formulario.addEventListener("submit", (e) => {
     e.preventDefault();
     const termo = campo.value.trim();
@@ -147,7 +165,22 @@ function montarBusca() {
     location.hash = `busca?termo=${encodeURIComponent(termo)}`;
     fechar();
   });
-  formulario.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+  formulario.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { fechar(); campo.blur(); }
+    if (!["ArrowDown", "ArrowUp"].includes(e.key) || lista.hidden) return;
+    e.preventDefault();
+    const paradas = [campo, ...lista.querySelectorAll("a")];
+    const passo = e.key === "ArrowDown" ? 1 : -1;
+    paradas[(paradas.indexOf(document.activeElement) + passo + paradas.length) % paradas.length].focus();
+  });
+  document.addEventListener("keydown", (e) => {
+    const digitando = e.target.closest?.("input, textarea, select");
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !digitando)) {
+      e.preventDefault();
+      campo.focus();
+      campo.select();
+    }
+  });
   formulario.addEventListener("focusout", (e) => { if (!formulario.contains(e.relatedTarget)) fechar(); });
   // Sem isto, o campo perderia o foco e a lista fecharia antes do clique.
   lista.addEventListener("pointerdown", (e) => e.preventDefault());
@@ -205,7 +238,7 @@ botaoColetar.addEventListener("click", async () => {
 
 function mostrarEmpresa() {
   document.body.classList.toggle("sem-escolha", !minha.definida);
-  porId("visao-de").replaceChildren(el("span", {}, minha.nome ? "Visão da empresa" : "Visão"), el("b", {}, visaoDe()));
+  porId("visao-de").replaceChildren(el("div", {}, el("span", {}, minha.nome ? "Mercado visto por" : "Você está vendo o"), el("b", {}, visaoDe())), icone("M8 9l4-4 4 4M8 15l4 4 4-4"));
 }
 window.addEventListener("empresa-trocada", () => { mostrarEmpresa(); atualizarCabecalho(); });
 
@@ -251,6 +284,7 @@ window.addEventListener("hashchange", async () => {
   ultimaTela = tela;
 });
 
+montarTema();
 montarMenu();
 montarBusca();
 try {

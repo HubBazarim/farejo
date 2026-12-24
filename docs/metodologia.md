@@ -152,7 +152,7 @@ ou 0 (só organiza). A comparação ignora acentos e maiúsculas e só aceita pa
 
 ## 3. Relevância de 1 a 5
 
-Código: `dar_nota`, em `src/classificacao.py`. Tela: *Eventos*.
+Código: `dar_nota`, em `src/classificacao.py`. Tela: *Notícias e alertas*.
 
 A nota é **1 + ligação com o negócio (0 a 2) + 1 ponto por agravante**, até o máximo de 5.
 
@@ -429,7 +429,7 @@ Sem dado suficiente, a resposta diz o que falta e não mostra número. Se a font
 
 ### Indicadores das publicações
 
-Código: `src/painel.py`. Telas: *Fontes* e *Eventos > Alertas*. Medem o que o Farejo guardou, e não o mercado.
+Código: `src/painel.py`. Telas: *Fontes* e *Notícias e alertas > Alertas*. Medem o que o Farejo guardou, e não o mercado.
 
 Cada indicador traz a definição, a origem e o período ao passar o mouse. A data de um acontecimento é
 a da publicação; sem ela, vale a da coleta. Os panoramas calculados pelo Farejo não entram nas
@@ -469,7 +469,7 @@ e a observação também vão no lote enviado ao Claude. Código: `src/verificac
 
 ### Oportunidades
 
-Código: `src/oportunidades.py`. Endereço: `/api/oportunidades`. Telas: *Oportunidades* e *Visão Geral*.
+Código: `src/oportunidades.py`. Endereço: `/api/oportunidades`. Telas: *Oportunidades* e *Visão geral*.
 
 São sinais que pedem uma decisão. A ação sugerida é sempre conferir, comparar ou estudar: nenhuma regra mede
 retorno, recomenda abrir loja ou indica tratamento. Não há nota nem ordem de importância entre os tipos; os que têm

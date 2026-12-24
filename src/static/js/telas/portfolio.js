@@ -1,4 +1,4 @@
-// Portfólio e Inovação: formas farmacêuticas, pesquisa, marcas e patentes, exterior.
+// Produtos e pesquisa: formas farmacêuticas, pesquisa, marcas e patentes, exterior.
 
 import { botaoArquivo } from "../arquivos.js";
 import { EVIDENCIAS, PAISES, api, data, el, linkExterno, mesAno, num, plural } from "../base.js";
@@ -11,7 +11,7 @@ const CLINICO = "Estudos não autorizam uso clínico. O Farejo não recomenda tr
 
 export async function telaPortfolio(parametros) {
   const aba = abaValida(parametros, ABAS);
-  return [titulo("Portfólio e inovação", "O que as redes oferecem, o que a pesquisa estuda e o que já existe lá fora.",
+  return [titulo("Produtos e pesquisa", "O que as redes oferecem, o que a pesquisa estuda e o que já existe lá fora.",
     botaoArquivo("Baixar planilha", "planilhas/tendencias.xlsx")),
     abas("portfolio", aba, ABAS), ...await { formas, pesquisa, inpi, exterior }[aba]()];
 }

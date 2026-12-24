@@ -1,4 +1,4 @@
-// Inteligência Competitiva: panorama, comparação escolhida, perfis e vagas.
+// Concorrentes: panorama, comparação escolhida, perfis e vagas.
 
 import { botaoArquivo } from "../arquivos.js";
 import {
@@ -19,7 +19,7 @@ export async function telaConcorrencia(parametros) {
   const aba = abaValida(parametros, ABAS);
   const corpo = { panorama, comparar, paginas, empresas, vagas }[aba];
   return [
-    titulo("Inteligência competitiva", "Tamanho, território, portfólio e movimentos das redes, a partir do que elas mesmas publicam.",
+    titulo("Concorrentes", "Tamanho, território, portfólio e movimentos das redes, a partir do que elas mesmas publicam.",
       botaoArquivo("Baixar planilha", "planilhas/concorrentes.xlsx")),
     abas("concorrencia", aba, ABAS), ...await corpo(parametros)];
 }

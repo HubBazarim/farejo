@@ -18,7 +18,7 @@ const PRINCIPAIS = ["busca", "dias", "categoria", "relevancia", "concorrente"];
 
 export async function telaEventos(parametros) {
   const aba = abaValida(parametros, ABAS);
-  return [titulo("Eventos", "Tudo o que as fontes publicaram e passou pelos filtros, em um lugar só.",
+  return [titulo("Notícias e alertas", "Tudo o que as fontes publicaram e passou pelos filtros, em um lugar só.",
     aba === "lista" && botaoArquivo("Baixar planilha com estes filtros", () => `planilhas/eventos.xlsx${location.hash.match(/\?.*/)?.[0] ?? ""}`)),
     abas("eventos", aba, ABAS), ...await (aba === "alertas" ? telaAlertas() : lista(parametros))];
 }

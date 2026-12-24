@@ -17,17 +17,21 @@
         <img src="icone.svg" alt="" width="34" height="34">
         <span>Farejo</span>
       </a>
+      <a class="visao-de" id="visao-de" href="#configuracoes" title="Trocar a empresa"></a>
       <nav class="menu" id="menu" aria-label="Áreas"></nav>
-      <button class="recolher" id="recolher" type="button"></button>
+      <div class="lateral-pe">
+        <button id="tema" type="button"></button>
+        <button id="recolher" type="button"></button>
+      </div>
     </aside>
 
     <div>
       <header class="cabecalho">
-        <a class="visao-de" id="visao-de" href="#configuracoes" title="Trocar a empresa"></a>
         <form class="busca" id="busca" role="search" autocomplete="off">
           <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="m11.5 11.5 4.5 4.5"/></svg>
           <input type="search" id="busca-termo" maxlength="80" aria-label="Buscar em todo o Farejo"
-                 placeholder="Buscar empresa, cidade, notícia, norma ou estudo">
+                 placeholder="O que você quer encontrar?">
+          <kbd>Ctrl K</kbd>
           <div class="busca-painel" id="busca-painel" hidden></div>
         </form>
         <a class="situacao" id="situacao" href="#fontes" title="Ver o estado das fontes" aria-live="polite"></a>

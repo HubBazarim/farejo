@@ -5,7 +5,7 @@ import {
   REGIOES, api, data, dataHora, el, linkExterno, nomeCidade, num, plural, porcento, reais,
 } from "../base.js";
 import { barras, comDica, faixas, legenda, matriz } from "../graficos.js";
-import { mapaCobertura, mapaPresenca, mapaRanking } from "../mapas.js";
+import { mapaCobertura, mapaPresenca, mapaRanking, palco } from "../mapas.js";
 import { linkEscolher, minha } from "../empresa.js";
 import {
   abaValida, abas, etiqueta, faixa, faixaAviso, grade, indicador, listaEventos, painel, tabela, titulo, vazio,
@@ -40,14 +40,14 @@ async function ranking(dados, mapa, parametros) {
   const corpo = el("tbody");
   const nome = el("p", { class: "nota", "aria-live": "polite" });
   const mais = el("button", { class: "botao botao-secundario mais", type: "button", onclick: () => { limite += MOSTRAR; listar(); } }, "Mostrar mais");
-  const limpar = el("button", { class: "ligacao", type: "button", onclick: () => filtrar(null) }, "Ver o Brasil todo");
+  const limpar = el("button", { class: "ligacao", type: "button", onclick: () => { filtrar(null); desenhar(); } }, "Ver o Brasil todo");
   const botoes = camadas.map(([chave, texto]) => el("button", { type: "button", class: "escolha", "data-tom": "expansao", onclick: () => { camada = chave; desenhar(); } }, texto));
 
   async function desenhar() {
     botoes.forEach((b, i) => b.setAttribute("aria-pressed", String(camadas[i][0] === camada)));
     try {
-      area.replaceChildren(await (camada === "lojas" ? mapaPresenca(mapa)
-        : camada === "cobertura" ? mapaCobertura(dados.estados, uf, filtrar) : mapaRanking(mapa, uf, filtrar)));
+      area.replaceChildren(await (camada === "lojas" ? mapaPresenca(mapa, { largo: true, uf, aoFocar: filtrar })
+        : camada === "cobertura" ? mapaCobertura(dados.estados, uf, filtrar) : mapaRanking(mapa, dados.novas, uf, filtrar)));
     } catch (erro) {
       area.replaceChildren(vazio(erro.message));
     }
@@ -60,12 +60,12 @@ async function ranking(dados, mapa, parametros) {
     mais.hidden = cidades.length <= limite;
     limpar.hidden = !uf;
   }
+  /** O mapa já mudou de lugar quando chama; a tabela acompanha. */
   function filtrar(escolhido) {
-    uf = escolhido === uf ? null : escolhido;
+    uf = escolhido;
     limite = MOSTRAR;
     history.replaceState(null, "", `#expansao${uf ? `?uf=${uf}` : ""}`);
     listar();
-    desenhar();
   }
   await desenhar();
   listar();
@@ -85,10 +85,11 @@ async function ranking(dados, mapa, parametros) {
       indicador({ nome: "Cobertura baixa", valor: num(baixa), tom: "expansao", href: "#expansao?aba=cobertura", contexto: "Cidades com loja e muitas clínicas para cada uma", ficha: ficha("Cidades com unidade própria e pelo menos 1,5 vez a mediana de clínicas por unidade da rede.") }),
       indicador({ nome: "Concorrência elevada", valor: num(elevada), tom: "concorrencia", contexto: "Entre as cidades do ranking e as que já têm loja", ficha: ficha(`Dois ou mais concorrentes diretos, e pelo menos o dobro das unidades da ${minha.nome}.`, "Sites das redes e MAPA") }),
       indicador({ nome: "Clínicas por unidade", valor: num(dados.clinicas_por_unidade_tipica), tom: "expansao", contexto: "Mediana das cidades com unidade própria", ficha: { definicao: "Metade das cidades com unidade própria tem mais clínicas por unidade que isto.", origem: `IBGE e site da ${minha.nome}`, periodo: String(dados.ano) } })),
+    palco({ nome: "O mapa do mercado", sobre: "Escolha o que ver. Clique em um estado para aproximar.", topo: el("div", { class: "escolhas" }, botoes), corpo: area, classe: "espaco",
+      fonte: "IBGE, MAPA e sites das redes", falta: mapa.limites }),
     grade(
-      painel({ nome: "Mapa", largura: 5, tom: "expansao", corpo: [el("div", { class: "escolhas" }, botoes), area], fonte: "IBGE, MAPA e sites das redes", periodo: "última coleta", falta: mapa.limites }),
       painel({
-        nome: dados.neutro ? "Cidades pelo índice" : `Cidades sem unidade da ${minha.nome}`, sobre: "Clique na cidade para ver a composição do índice. A faixa mostra a posição com outros pesos.", largura: 7, tom: "expansao", acao: limpar,
+        nome: dados.neutro ? "Cidades pelo índice" : `Cidades sem unidade da ${minha.nome}`, sobre: "Clique na cidade para ver a composição do índice. A faixa mostra a posição com outros pesos.", largura: 12, tom: "expansao", acao: limpar,
         corpo: [nome, el("div", { class: "rolagem" }, el("table", { class: "tabela-cidades" },
           el("thead", {}, el("tr", {}, el("th", {}, "Cidade"), el("th", {}, "Índice e faixa"), el("th", { class: "numero" }, "Clínicas"), el("th", { class: "numero" }, "Renda por pessoa"), el("th", {}, minha.nome ? "Concorrentes encontrados" : "Quem já está lá"))), corpo)), mais],
         fonte: `IBGE (clínicas de ${dados.ano}), MAPA e sites das redes`, unidade: "índice de 0 a 100", falta: EXPLORATORIO,

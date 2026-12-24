@@ -253,47 +253,13 @@ export function matriz({ linhas: ls, colunas: cs, ler, tomDe, nomeLinha = "", es
       }))))));
 }
 
-// --- Mapa do Brasil ------------------------------------------------------------------------------------------
+// --- Miniatura: só a forma da série, ao lado do número -------------------------------------------------------
 
-let contorno;
-const lerContorno = () => (contorno ??= fetch("dados/brasil.json").then((r) => {
-  if (!r.ok) throw new Error("O desenho do mapa não foi encontrado.");
-  return r.json();
-}));
-
-/**
- * estados: (uf) => { tom?, forca?, dica?, marcado? }
- * pontos: [{ latitude, longitude, raio, cor, borda?, dica, aoAbrir, nome }]
- */
-// Goiás envolve o Distrito Federal: sem afastar os dois nomes, um cobre o outro.
-const AFASTAR = { GO: [-16, 14], DF: [16, -4] };
-
-export async function mapaBrasil({ estados = () => ({}), pontos = [], aoEstado, descricao, siglas = false }) {
-  const malha = await lerContorno();
-  const svg = sv("svg", { class: "mapa", viewBox: `0 0 ${malha.largura} ${malha.altura}`, role: "group", "aria-label": descricao });
-  const nomes = sv("g", { class: "mapa-siglas" });
-  for (const [uf, { d, c }] of Object.entries(malha.estados)) {
-    const e = estados(uf);
-    const forma = sv("path", {
-      d, class: `estado-uf${e.marcado ? " marcado" : ""}${aoEstado ? " clicavel" : ""}`,
-      estilo: e.tom ? { "--tom": cor(e.tom), "--forca": `${e.forca}%` } : { "--forca": "0%" },
-      ...(aoEstado && { tabindex: 0, role: "button", "aria-label": e.nome ?? uf, "aria-pressed": String(Boolean(e.marcado)), onclick: () => aoEstado(uf),
-        onkeydown: (t) => { if (t.key === "Enter" || t.key === " ") { t.preventDefault(); aoEstado(uf); } } }),
-    });
-    svg.append(e.dica ? comDica(forma, e.dica) : forma);
-    const [dx, dy] = AFASTAR[uf] ?? [0, 0];
-    if (siglas) nomes.append(sv("text", { x: c[0] + dx, y: c[1] + 4 + dy, "text-anchor": "middle" }, e.texto ?? uf));
-  }
-  svg.append(nomes);
-  // Os maiores primeiro, para os pequenos ficarem por cima e poderem ser clicados.
-  for (const p of [...pontos].sort((a, b) => b.raio - a.raio)) {
-    const ponto = sv("circle", {
-      class: `ponto${p.borda ? " dupla" : ""}`, r: p.raio, tabindex: p.aoAbrir ? 0 : null, role: p.aoAbrir ? "button" : null, "aria-label": p.nome,
-      cx: (p.longitude - malha.oeste) * malha.escala, cy: (malha.norte - p.latitude) * malha.escala,
-      estilo: { fill: cor(p.cor), ...(p.borda && { stroke: cor(p.borda) }) },
-      onclick: p.aoAbrir, onkeydown: p.aoAbrir && ((t) => { if (t.key === "Enter") p.aoAbrir(); }),
-    });
-    svg.append(comDica(ponto, p.dica));
-  }
-  return svg;
+/** itens: [{ nome, valor, cor? }]. O último, ou o destacado, leva a cor cheia. */
+export function mini(itens, { tom, deitada = false, formato = num, descricao }) {
+  const maximo = Math.max(...itens.map((i) => i.valor), 1);
+  return comDica(el("span", { class: `mini${deitada ? " deitada" : ""}`, role: "img", "aria-label": descricao, tabindex: 0, estilo: { "--cor": cor(tom) } },
+    itens.map((i, n) => el("i", { class: n === itens.length - 1 ? "agora" : null,
+      estilo: { [deitada ? "width" : "height"]: `${(i.valor / maximo) * 100}%`, ...(i.cor && { "--cor": cor(i.cor) }) } }))),
+  { titulo: descricao, linhas: itens.map((i) => [i.nome, formato(i.valor), i.cor]) });
 }
