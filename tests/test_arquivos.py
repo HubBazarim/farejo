@@ -96,6 +96,10 @@ class TestPlanilhas(ComArquivos):
                                  ["Exportado em", "Período analisado", "Última coleta"])
                 self.assertEqual(capa["C4"].value.date(), HOJE)
                 self.assertTrue(capa["C5"].value)
+                # O Google Planilhas só mostra o nome da aba no índice se o link trouxer "display".
+                indice = {c.hyperlink.display: c.hyperlink.location for linha in capa.iter_rows() for c in linha
+                          if c.hyperlink and c.hyperlink.location}
+                self.assertEqual(indice, {aba.title: f"'{aba.title}'!A1" for aba in livro.worksheets[1:]})
                 nomes_de_tabela = []
                 for aba in livro.worksheets[1:]:
                     self.assertLessEqual(len(aba.title), 31)

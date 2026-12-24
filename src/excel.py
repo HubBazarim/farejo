@@ -384,7 +384,8 @@ class Livro:
             self._juntar(linha, 1, 2)
             self._juntar(linha, 3, 7)
             celula = self.capa.cell(linha, 1, nome)
-            celula.hyperlink = Hyperlink(ref=celula.coordinate, location=f"'{nome}'!A1")
+            # Sem "display", o Google Planilhas troca o nome da aba por um código (#gid=…).
+            celula.hyperlink = Hyperlink(ref=celula.coordinate, location=f"'{nome}'!A1", display=nome)
             celula.font = Font(name=FONTE, size=10, color="1F56A8", underline="single")
             descricao = self.capa.cell(linha, 3)
             escrever(descricao, sobre)
