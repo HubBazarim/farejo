@@ -1,0 +1,4 @@
+# Os arquivos rodam em containers Linux: manter quebras de linha LF.
+* text=auto eol=lf
+# O cmd do Windows precisa de CRLF.
+*.cmd text eol=crlf

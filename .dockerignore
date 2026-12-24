@@ -1,0 +1,8 @@
+# Só entra na imagem o que o Dockerfile usa.
+*
+!requirements.txt
+!config
+!database
+!src
+!tests
+**/__pycache__

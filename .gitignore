@@ -1,0 +1,56 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Banco e backups locais
+*.db
+*.sqlite*
+pgdata/
+postgres_data/
+*.dump
+*.dump.parcial
+*.dump.gz
+*.backup
+*.sql.gz
+backup*.sql
+backups/
+
+# Arquivos gerados pelo Farejo: planilhas, análises e lotes para o Claude
+*.xlsx
+*.xls
+*.csv
+*.pdf
+exportacoes/
+analises/
+lote*.md
+analise*.json
+resultado*.json
+briefing*.json
+
+# Planejamento pessoal, fora do repositório
+ROTEIRO*.md
+MUDANCAS*.md
+*.bundle
+
+# Registros das coletas agendadas
+registros/
+*.log
+
+# Ajustes pessoais do Claude
+.claude/
+CLAUDE.local.md
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

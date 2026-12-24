@@ -1,0 +1,1359 @@
+{
+  "idade_maxima_dias": 365,
+  "concorrentes": [
+    {
+      "nome": "Fórmula Animal",
+      "tipo": "franquia",
+      "site": "https://formulanimal.com.br/",
+      "termos": [
+        "formula animal",
+        "formulanimal"
+      ]
+    },
+    {
+      "nome": "DrogaVET",
+      "tipo": "franquia",
+      "site": "https://www.drogavet.com.br/",
+      "termos": [
+        "drogavet"
+      ]
+    },
+    {
+      "nome": "Vet Fórmula",
+      "tipo": "outro",
+      "site": "https://vetformula.com.br/",
+      "termos": [
+        "vet formula",
+        "vetformula"
+      ]
+    },
+    {
+      "nome": "Up + Vet",
+      "tipo": "franquia",
+      "site": "https://www.upvet.com.br/",
+      "termos": [
+        "up + vet",
+        "up+vet",
+        "upvet"
+      ]
+    },
+    {
+      "nome": "Farmafórmula",
+      "tipo": "outro",
+      "site": "https://farmaformula.com.br/",
+      "termos": [
+        "farmaformula"
+      ]
+    },
+    {
+      "nome": "Wedgewood Pharmacy",
+      "tipo": "referencia_global",
+      "site": "https://www.wedgewood.com/",
+      "termos": [
+        "wedgewood pharmacy",
+        "wedgewood village pharmacy",
+        "wedgewood connect"
+      ]
+    },
+    {
+      "nome": "Mixlab",
+      "tipo": "referencia_global",
+      "site": "https://mixlab.com/",
+      "termos": [
+        "mixlab"
+      ]
+    },
+    {
+      "nome": "Tudodvet",
+      "tipo": "franquia",
+      "site": "https://site.tudodvet.com.br/",
+      "termos": [
+        "tudodvet"
+      ]
+    },
+    {
+      "nome": "Animalia Farma",
+      "tipo": "franquia",
+      "site": "https://animaliafarma.com.br/",
+      "termos": [
+        "animalia farma",
+        "animaliafarma"
+      ]
+    },
+    {
+      "nome": "Animal Farma",
+      "tipo": "franquia",
+      "site": "https://franquias.portaldofranchising.com.br/franquia-animal-farma-manipulacao-veterinaria/",
+      "termos": [
+        "animal farma"
+      ]
+    },
+    {
+      "nome": "Roval Pet",
+      "tipo": "franquia",
+      "site": "https://franquias.portaldofranchising.com.br/franquia-roval-pet/",
+      "termos": [
+        "roval pet"
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "IBGE: clínicas veterinárias, população e renda por município",
+      "coletor": "municipios",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/9510",
+      "url_publica": "https://sidra.ibge.gov.br/tabela/9510",
+      "formato": "json",
+      "categoria": "mercado",
+      "origem": "oficial"
+    },
+    {
+      "nome": "Fórmula Animal: lista de unidades",
+      "coletor": "unidades",
+      "leitor": "formula_animal",
+      "rede": "Fórmula Animal",
+      "url": "https://formulanimal.com.br/nossas-unidades/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "url_busca": "https://formulanimal.com.br/wp-admin/admin-ajax.php?action=form_unidades",
+      "origem": "empresa",
+      "concorrente": "Fórmula Animal"
+    },
+    {
+      "nome": "DrogaVET: lista de unidades",
+      "coletor": "unidades",
+      "leitor": "drogavet",
+      "rede": "DrogaVET",
+      "url": "https://www.drogavet.com.br/unidades/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "DrogaVET",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Up + Vet: lista de unidades",
+      "coletor": "unidades",
+      "leitor": "up_vet",
+      "rede": "Up + Vet",
+      "url": "https://www.upvet.com.br/",
+      "url_por_estado": "https://www.upvet.com.br/aux_franquia.php?mostra_cidade=true&estado=",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Up + Vet",
+      "url_por_cidade": "https://www.upvet.com.br/aux_franquia.php?franquia=",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Vet Fórmula: lista de unidades",
+      "coletor": "unidades",
+      "leitor": "vet_formula",
+      "rede": "Vet Fórmula",
+      "url": "https://vetformula.com.br/unidades/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Vet Fórmula",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Portal do Franchising: números declarados pelas redes",
+      "coletor": "perfis",
+      "url": "https://franquias.portaldofranchising.com.br/",
+      "redes": {
+        "Fórmula Animal": "franquia-formula-animal",
+        "Up + Vet": "franquia-up-vet-manipulacao-veterinaria",
+        "Animalia Farma": "franquia-animaliafarma",
+        "Animal Farma": "franquia-animal-farma-manipulacao-veterinaria",
+        "Roval Pet": "franquia-roval-pet"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "setor"
+    },
+    {
+      "nome": "Banco Central: dólar oficial",
+      "coletor": "dolar",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json",
+      "url_publica": "https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes",
+      "formato": "json",
+      "categoria": "suprimentos",
+      "origem": "oficial"
+    },
+    {
+      "nome": "DrogaVET: novas publicações no site",
+      "coletor": "sitemap",
+      "url": "https://www.drogavet.com.br/post-sitemap.xml",
+      "formato": "xml",
+      "categoria": "concorrencia",
+      "concorrente": "DrogaVET",
+      "palavras_excluidas": [
+        "raca",
+        "racas"
+      ],
+      "maximo": 10,
+      "palavras_chave": [
+        "franquia",
+        "franquias",
+        "franqueado",
+        "inauguracao",
+        "inaugura",
+        "unidade",
+        "unidades",
+        "lancamento",
+        "lanca",
+        "novidade",
+        "novidades",
+        "manipulado",
+        "manipulados",
+        "manipulacao",
+        "formula",
+        "formulas",
+        "transdermico",
+        "transdermica",
+        "capsula",
+        "capsulas",
+        "biscoito",
+        "biscoitos",
+        "pasta",
+        "colirio",
+        "xarope",
+        "suplemento",
+        "suplementos",
+        "nutraceutico",
+        "cannabis",
+        "premio",
+        "parceria",
+        "congresso"
+      ],
+      "origem": "empresa"
+    },
+    {
+      "nome": "Fórmula Animal: blog",
+      "coletor": "feed",
+      "url": "https://formulanimal.com.br/feed/",
+      "formato": "rss",
+      "categoria": "concorrencia",
+      "concorrente": "Fórmula Animal",
+      "paginas": 3,
+      "so_titulo": true,
+      "palavras_chave": [
+        "formula animal",
+        "franquia",
+        "franquias",
+        "inauguracao",
+        "nova unidade",
+        "lancamento",
+        "lanca",
+        "premio",
+        "selos",
+        "congresso",
+        "parceria"
+      ],
+      "origem": "empresa"
+    },
+    {
+      "nome": "Tudodvet: novas publicações no site",
+      "coletor": "feed",
+      "url": "https://site.tudodvet.com.br/feed/",
+      "formato": "rss",
+      "categoria": "concorrencia",
+      "concorrente": "Tudodvet",
+      "so_titulo": true,
+      "palavras_excluidas": [
+        "raca",
+        "racas"
+      ],
+      "palavras_chave": [
+        "franquia",
+        "franquias",
+        "franqueado",
+        "inauguracao",
+        "inaugura",
+        "unidade",
+        "unidades",
+        "lancamento",
+        "lanca",
+        "novidade",
+        "novidades",
+        "manipulado",
+        "manipulados",
+        "manipulacao",
+        "formula",
+        "formulas",
+        "transdermico",
+        "transdermica",
+        "capsula",
+        "capsulas",
+        "biscoito",
+        "biscoitos",
+        "pasta",
+        "colirio",
+        "xarope",
+        "suplemento",
+        "suplementos",
+        "nutraceutico",
+        "cannabis",
+        "premio",
+        "parceria",
+        "congresso",
+        "expansao",
+        "expande",
+        "projeta",
+        "farmacia",
+        "farmacias",
+        "inovacao",
+        "investimento"
+      ],
+      "origem": "empresa"
+    },
+    {
+      "nome": "Exterior: Mixlab, novidades no site",
+      "coletor": "sitemap",
+      "url": "https://mixlab.com/sitemap.xml",
+      "formato": "xml",
+      "categoria": "concorrencia",
+      "concorrente": "Mixlab",
+      "palavras_chave": [
+        "mixlab",
+        "acquisition",
+        "acquires",
+        "acquired",
+        "launch",
+        "launches",
+        "introducing",
+        "partnership",
+        "expands",
+        "expansion",
+        "announces",
+        "compounded",
+        "compounding",
+        "review"
+      ],
+      "maximo": 10,
+      "origem": "empresa",
+      "pais": "US"
+    },
+    {
+      "nome": "Exterior: Wedgewood, aviso de recall",
+      "coletor": "pagina",
+      "titulo": "Wedgewood mantém recall voluntário de produtos manipulados",
+      "url": "https://www.wedgewood.com/wedgewood-recall-information/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Wedgewood Pharmacy",
+      "origem": "empresa",
+      "pais": "US"
+    },
+    {
+      "nome": "MAPA: ofícios e memorandos sobre produtos veterinários",
+      "coletor": "mapa",
+      "url": "https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/produtos-veterinarios/legislacao-1/memorandos-e-oficios",
+      "formato": "html",
+      "categoria": "regulatorio",
+      "origem": "oficial",
+      "orgao": "MAPA"
+    },
+    {
+      "nome": "FDA: recalls e alertas de segurança",
+      "coletor": "feed",
+      "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+      "formato": "rss",
+      "categoria": "regulatorio",
+      "palavras_chave": [
+        "veterinary",
+        "compounded",
+        "compounding",
+        "pet",
+        "pets",
+        "dog",
+        "dogs",
+        "cat",
+        "cats",
+        "animal",
+        "wedgewood",
+        "mixlab"
+      ],
+      "origem": "oficial",
+      "orgao": "FDA",
+      "pais": "US"
+    },
+    {
+      "nome": "openFDA: recalls da Wedgewood e da Mixlab",
+      "coletor": "openfda",
+      "url": "https://api.fda.gov/drug/enforcement.json?search=recalling_firm:(wedgewood+mixlab)&sort=report_date:desc&limit=50",
+      "formato": "json",
+      "categoria": "regulatorio",
+      "origem": "oficial",
+      "orgao": "FDA",
+      "pais": "US"
+    },
+    {
+      "nome": "FDA: guias e propostas no Federal Register",
+      "coletor": "federal_register",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=food-and-drug-administration&conditions[term]=%22animal+drug%22+|+%22animal+drugs%22+|+veterinary+|+%22bulk+drug%22+|+extralabel",
+      "url_publica": "https://www.federalregister.gov/agencies/food-and-drug-administration",
+      "formato": "json",
+      "categoria": "regulatorio",
+      "origem": "oficial",
+      "orgao": "FDA",
+      "pais": "US",
+      "so_titulo": true,
+      "palavras_chave": ["animal drug", "animal drugs", "veterinary", "bulk drug substance", "bulk drug substances", "extralabel"],
+      "palavras_excluidas": ["user fee", "user fees", "new animal drug applications", "emergency use", "harmonisation", "food additive", "notice of meeting", "public meeting", "advisory committee"]
+    },
+    {
+      "nome": "INPI: marcas na Revista da Propriedade Industrial",
+      "coletor": "inpi",
+      "url": "https://revistas.inpi.gov.br/rpi/",
+      "formato": "xml",
+      "categoria": "propriedade_intelectual",
+      "edicoes": 4,
+      "origem": "oficial"
+    },
+    {
+      "nome": "Vet Fórmula: blog",
+      "coletor": "feed",
+      "url": "https://vetformula.com.br/feed/",
+      "formato": "rss",
+      "categoria": "concorrencia",
+      "concorrente": "Vet Fórmula",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Farmafórmula: blog",
+      "coletor": "feed",
+      "url": "https://farmaformula.com.br/feed/",
+      "formato": "rss",
+      "categoria": "concorrencia",
+      "concorrente": "Farmafórmula",
+      "paginas": 2,
+      "palavras_chave": [
+        "veterinaria",
+        "veterinario",
+        "veterinarios",
+        "pet",
+        "pets",
+        "caes",
+        "gatos",
+        "franquia",
+        "inauguracao"
+      ],
+      "origem": "empresa"
+    },
+    {
+      "nome": "Panorama PetVet: notícias do setor",
+      "coletor": "feed",
+      "url": "https://panoramapetvet.com.br/feed/",
+      "formato": "rss",
+      "categoria": "mercado",
+      "paginas": 5,
+      "palavras_chave": [
+        "mercado pet",
+        "faturamento",
+        "manipulacao",
+        "manipulado",
+        "manipulados",
+        "farmacia",
+        "farmacias",
+        "farmaceutica",
+        "medicamento",
+        "medicamentos",
+        "franquia",
+        "franquias",
+        "tarifa",
+        "importacao",
+        "mapa",
+        "anvisa",
+        "suplemento",
+        "suplementos",
+        "aquisicao",
+        "amplia rede",
+        "rede de hospitais",
+        "expansao nacional",
+        "nova unidade",
+        "novas unidades",
+        "reforma tributaria",
+        "produtos veterinarios",
+        "receita veterinaria",
+        "sipeagro"
+      ],
+      "origem": "imprensa"
+    },
+    {
+      "nome": "Cães e Gatos: notícias do setor",
+      "coletor": "feed",
+      "url": "https://caesegatos.com.br/feed/",
+      "texto_em": ".cg-post-content-editorial",
+      "formato": "rss",
+      "categoria": "mercado",
+      "paginas": 3,
+      "palavras_chave": [
+        "mercado pet",
+        "faturamento",
+        "manipulacao",
+        "manipulado",
+        "manipulados",
+        "farmacia",
+        "farmacias",
+        "farmaceutica",
+        "medicamento",
+        "medicamentos",
+        "franquia",
+        "franquias",
+        "tarifa",
+        "importacao",
+        "mapa",
+        "anvisa",
+        "aquisicao",
+        "amplia rede",
+        "rede de hospitais",
+        "expansao nacional",
+        "nova unidade",
+        "novas unidades",
+        "reforma tributaria",
+        "produtos veterinarios",
+        "receita veterinaria",
+        "sipeagro"
+      ],
+      "origem": "imprensa"
+    },
+    {
+      "nome": "Cães e Gatos: notícias que citam as empresas",
+      "coletor": "busca",
+      "url": "https://caesegatos.com.br/",
+      "texto_em": ".cg-post-content-editorial",
+      "buscas": [
+        "drogavet",
+        "formula animal",
+        "vet formula",
+        "tudodvet",
+        "animalia farma"
+      ],
+      "formato": "rss",
+      "categoria": "mercado",
+      "origem": "imprensa"
+    },
+    {
+      "nome": "Portal do Franchising: notícias do setor pet",
+      "coletor": "sitemap",
+      "url": "https://www.portaldofranchising.com.br/sitemap_index.xml",
+      "partes": "/noticias-sitemap",
+      "dias": 365,
+      "maximo": 10,
+      "formato": "xml",
+      "categoria": "mercado",
+      "palavras_chave": [
+        "drogavet",
+        "formula animal",
+        "tudodvet",
+        "animalia farma",
+        "animal farma",
+        "roval pet",
+        "pet",
+        "pets",
+        "veterinaria",
+        "veterinario",
+        "veterinarias"
+      ],
+      "origem": "imprensa"
+    },
+    {
+      "nome": "Exterior: dvm360, mercado veterinário dos EUA",
+      "coletor": "feed",
+      "url": "https://www.dvm360.com/rss.xml",
+      "formato": "rss",
+      "categoria": "mercado",
+      "palavras_chave": [
+        "compounding",
+        "compounded",
+        "wedgewood",
+        "mixlab",
+        "recall",
+        "recalls",
+        "conditional approval",
+        "fda",
+        "pet medications",
+        "pet meds",
+        "veterinary pharmacy"
+      ],
+      "origem": "imprensa",
+      "pais": "US"
+    },
+    {
+      "nome": "Exterior: Today's Veterinary Business",
+      "coletor": "feed",
+      "url": "https://todaysveterinarybusiness.com/feed/",
+      "formato": "rss",
+      "categoria": "mercado",
+      "paginas": 3,
+      "palavras_chave": [
+        "compounding",
+        "compounded",
+        "compounder",
+        "wedgewood",
+        "mixlab",
+        "pet meds",
+        "pet medications",
+        "veterinary pharmacy",
+        "online pharmacy",
+        "controlled substance"
+      ],
+      "origem": "imprensa",
+      "pais": "US"
+    },
+    {
+      "nome": "PubMed: estudos sobre fórmulas veterinárias",
+      "coletor": "pubmed",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "busca": "(compounded[ti] OR compounding[ti] OR transdermal[ti] OR extemporaneous[ti] OR (palatability[ti] AND (medication[tiab] OR medications[tiab] OR drug[tiab] OR tablet[tiab] OR tablets[tiab]))) AND (dog[tiab] OR dogs[tiab] OR cat[tiab] OR cats[tiab] OR horses[tiab] OR veterinary[tiab] OR canine[tiab] OR feline[tiab])",
+      "maximo": 30,
+      "formato": "xml",
+      "categoria": "desenvolvimento",
+      "origem": "cientifica",
+      "pais": "INT"
+    },
+    {
+      "nome": "INPI: patentes de medicamentos para animais",
+      "coletor": "patentes",
+      "url": "https://revistas.inpi.gov.br/rpi/#patentes",
+      "edicoes": 8,
+      "formato": "xml",
+      "categoria": "desenvolvimento",
+      "palavras_excluidas": [
+        "vacina",
+        "vacinas",
+        "vacinal",
+        "anticorpo",
+        "anticorpos",
+        "imunogenica",
+        "imunogenicas",
+        "imunogenico",
+        "quimera",
+        "cepa",
+        "diagnostico",
+        "rumen"
+      ],
+      "origem": "oficial"
+    },
+    {
+      "nome": "MAPA: manipuladores de produtos veterinários registrados",
+      "coletor": "registros_mapa",
+      "url": "https://dados.agricultura.gov.br/dataset/52a01565-72d6-410e-b21b-64035831a7be/resource/7ce5fac0-9c8f-4e14-82d9-6deab9b5e2e9/download/sipeagroprodutoveterinario.csv",
+      "formato": "csv",
+      "categoria": "concorrencia",
+      "origem": "oficial",
+      "url_publica": "https://dados.agricultura.gov.br/dataset/52a01565-72d6-410e-b21b-64035831a7be"
+    },
+    {
+      "nome": "Minha Receita: atividade econômica dos manipuladores",
+      "coletor": "cnpj",
+      "url": "https://minhareceita.org/",
+      "formato": "json",
+      "categoria": "concorrencia",
+      "origem": "oficial",
+      "maximo": 240,
+      "validade_dias": 180
+    },
+    {
+      "nome": "Fórmula Animal: formas farmacêuticas",
+      "coletor": "catalogo",
+      "url": "https://formulanimal.com.br/formas-farmaceuticas/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "Fórmula Animal",
+      "grupo": "forma_farmaceutica",
+      "leitor": "formula_animal"
+    },
+    {
+      "nome": "DrogaVET: formas farmacêuticas",
+      "coletor": "catalogo",
+      "url": "https://www.drogavet.com.br/formas-sitemap.xml",
+      "formato": "xml",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "DrogaVET",
+      "grupo": "forma_farmaceutica",
+      "leitor": "drogavet",
+      "url_publica": "https://www.drogavet.com.br/manipulado/"
+    },
+    {
+      "nome": "Vet Fórmula: formas farmacêuticas",
+      "coletor": "catalogo",
+      "url": "https://vetformula.com.br/produtos/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "Vet Fórmula",
+      "grupo": "forma_farmaceutica",
+      "leitor": "vet_formula"
+    },
+    {
+      "nome": "Up + Vet: formas farmacêuticas",
+      "coletor": "catalogo",
+      "url": "https://www.upvet.com.br/manipulado/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "Up + Vet",
+      "grupo": "forma_farmaceutica",
+      "leitor": "up_vet_formas"
+    },
+    {
+      "nome": "Up + Vet: linha própria e preços",
+      "coletor": "catalogo",
+      "url": "https://www.upvet.com.br/linhaupvet/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "Up + Vet",
+      "grupo": "produto",
+      "leitor": "up_vet_linha",
+      "vitrine_sorteada": true,
+      "tolerancia_dias": 14
+    },
+    {
+      "nome": "Fórmula Animal: páginas de franquia e apresentação",
+      "coletor": "paginas",
+      "url": "https://formulanimal.com.br/seja-um-franqueado/",
+      "paginas": {
+        "franquia": "https://formulanimal.com.br/seja-um-franqueado/",
+        "apresentacao": "https://formulanimal.com.br/quem-somos/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Fórmula Animal",
+      "origem": "empresa"
+    },
+    {
+      "nome": "DrogaVET: páginas de franquia e apresentação",
+      "coletor": "paginas",
+      "url": "https://www.drogavet.com.br/seja-um-franqueado/",
+      "paginas": {
+        "franquia": "https://www.drogavet.com.br/seja-um-franqueado/",
+        "apresentacao": "https://www.drogavet.com.br/quem-somos/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "DrogaVET",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Up + Vet: páginas de franquia e apresentação",
+      "coletor": "paginas",
+      "url": "https://www.upvet.com.br/franquia",
+      "paginas": {
+        "franquia": "https://www.upvet.com.br/franquia",
+        "apresentacao": "https://www.upvet.com.br/ogrupo"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Up + Vet",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Tudodvet: páginas de franquia e apresentação",
+      "coletor": "paginas",
+      "url": "https://site.tudodvet.com.br/franquias/",
+      "paginas": {
+        "franquia": "https://site.tudodvet.com.br/franquias/",
+        "apresentacao": "https://site.tudodvet.com.br/quem-somos/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Tudodvet",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Farmafórmula: páginas de franquia e apresentação",
+      "coletor": "paginas",
+      "url": "https://farmaformula.com.br/franquias",
+      "paginas": {
+        "franquia": "https://farmaformula.com.br/franquias",
+        "apresentacao": "https://farmaformula.com.br/empresa/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Farmafórmula",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Vet Fórmula: página de apresentação",
+      "coletor": "paginas",
+      "url": "https://vetformula.com.br/quem-somos/",
+      "paginas": {
+        "apresentacao": "https://vetformula.com.br/quem-somos/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Vet Fórmula",
+      "origem": "empresa"
+    },
+    {
+      "nome": "Exterior: Wedgewood, página de apresentação",
+      "coletor": "paginas",
+      "url": "https://www.wedgewood.com/about/our-story/",
+      "paginas": {
+        "apresentacao": "https://www.wedgewood.com/about/our-story/"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Wedgewood Pharmacy",
+      "origem": "empresa",
+      "pais": "US"
+    },
+    {
+      "nome": "Exterior: Mixlab, página de apresentação",
+      "coletor": "paginas",
+      "url": "https://mixlab.com/about/why-mixlab",
+      "paginas": {
+        "apresentacao": "https://mixlab.com/about/why-mixlab"
+      },
+      "formato": "html",
+      "categoria": "concorrencia",
+      "concorrente": "Mixlab",
+      "origem": "empresa",
+      "pais": "US"
+    },
+    {
+      "nome": "Vet Fórmula: loja virtual e preços",
+      "coletor": "catalogo",
+      "url": "https://www.lojavetformula.com.br/produtos/",
+      "url_seguinte": "https://www.lojavetformula.com.br/produtos/page/{pagina}/",
+      "formato": "html",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "concorrente": "Vet Fórmula",
+      "grupo": "produto",
+      "leitor": "vet_formula_loja"
+    },
+    {
+      "nome": "Exterior: Wedgewood, substâncias manipuladas",
+      "coletor": "catalogo",
+      "url": "https://www.wedgewood.com/sitemap.xml",
+      "formato": "xml",
+      "categoria": "concorrencia",
+      "origem": "empresa",
+      "pais": "US",
+      "concorrente": "Wedgewood Pharmacy",
+      "grupo": "substancia",
+      "leitor": "wedgewood",
+      "url_publica": "https://www.wedgewood.com/medications/"
+    },
+    {
+      "nome": "MAPA: consultas públicas",
+      "coletor": "consultas",
+      "url": "https://www.gov.br/agricultura/pt-br/acesso-a-informacao/participacao-social/consultas-publicas",
+      "formato": "html",
+      "categoria": "regulatorio",
+      "origem": "oficial",
+      "orgao": "MAPA",
+      "palavras_chave": [
+        "veterinário",
+        "veterinária",
+        "veterinários",
+        "veterinárias",
+        "medicamento",
+        "medicamentos",
+        "manipulação",
+        "farmacêutico",
+        "farmacêuticos",
+        "farmácia",
+        "farmácias",
+        "insumos farmacêuticos",
+        "saúde animal",
+        "animais de companhia"
+      ]
+    },
+    {
+      "nome": "MAPA: propostas de norma sobre produtos veterinários",
+      "coletor": "atos",
+      "url": "https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/produtos-veterinarios/atos-normativos-em-consulta",
+      "formato": "html",
+      "categoria": "regulatorio",
+      "origem": "oficial",
+      "orgao": "MAPA",
+      "palavras_excluidas": [
+        "formulário",
+        "passo a passo"
+      ]
+    },
+    {
+      "nome": "Banco Central: inflação e juros",
+      "coletor": "bcb",
+      "url": "https://api.bcb.gov.br/dados/serie/",
+      "formato": "json",
+      "categoria": "mercado",
+      "origem": "oficial",
+      "url_publica": "https://www3.bcb.gov.br/sgspub/",
+      "series": [
+        {
+          "codigo": 13522,
+          "nome": "ipca_12_meses",
+          "titulo": "Inflação em 12 meses (IPCA)",
+          "unidade": "% em 12 meses",
+          "periodicidade": "mensal",
+          "metodologia": "Série 13522 do Banco Central, calculada pelo IBGE."
+        },
+        {
+          "codigo": 432,
+          "nome": "selic_meta",
+          "titulo": "Juros básicos (meta Selic)",
+          "unidade": "% ao ano",
+          "periodicidade": "diaria",
+          "metodologia": "Série 432 do Banco Central: meta definida pelo Copom."
+        }
+      ]
+    },
+    {
+      "nome": "Comex Stat: importação de insumos",
+      "coletor": "importacoes",
+      "url": "https://api-comexstat.mdic.gov.br/general",
+      "formato": "json",
+      "categoria": "suprimentos",
+      "origem": "oficial",
+      "url_publica": "https://comexstat.mdic.gov.br/",
+      "produtos": [
+        {
+          "nivel": "ncm",
+          "codigo": "96020010",
+          "titulo": "cápsulas de gelatina vazias",
+          "nota": "Usadas em farmácias e indústrias, humanas e veterinárias."
+        },
+        {
+          "nivel": "heading",
+          "codigo": "2936",
+          "titulo": "vitaminas",
+          "nota": "Inclui uso humano, animal e em alimentos."
+        },
+        {
+          "nivel": "heading",
+          "codigo": "2937",
+          "titulo": "hormônios",
+          "nota": "Inclui uso humano e animal."
+        },
+        {
+          "nivel": "heading",
+          "codigo": "2941",
+          "titulo": "antibióticos",
+          "nota": "Matéria-prima, sem o medicamento pronto. Inclui uso humano e animal."
+        },
+        {
+          "nivel": "subHeading",
+          "codigo": "300242",
+          "titulo": "vacinas veterinárias",
+          "nota": "Só uso animal, de todas as espécies."
+        }
+      ]
+    },
+    {
+      "nome": "Sindan: mercado de saúde animal",
+      "coletor": "sindan",
+      "url": "https://sindan.org.br/mercado/",
+      "formato": "html",
+      "categoria": "mercado",
+      "origem": "setor"
+    },
+    {
+      "nome": "ABF: números do franchising",
+      "coletor": "abf",
+      "url": "https://www.abf.com.br/numeros-do-franchising/",
+      "formato": "html",
+      "categoria": "mercado",
+      "origem": "setor"
+    },
+    {
+      "nome": "openFDA: medicamentos em falta nos EUA",
+      "coletor": "escassez",
+      "url": "https://api.fda.gov/drug/shortages.json?search=status:Current",
+      "formato": "json",
+      "categoria": "suprimentos",
+      "origem": "oficial",
+      "pais": "US",
+      "url_publica": "https://www.accessdata.fda.gov/scripts/drugshortages/"
+    }
+  ],
+  "temas": [
+    {
+      "nome": "Manipulação",
+      "area": "estrategia",
+      "peso": 2,
+      "termos": [
+        "manipulacao",
+        "manipulado",
+        "manipulados",
+        "manipulada",
+        "manipuladas",
+        "manipulador",
+        "manipuladores",
+        "magistral",
+        "magistrais",
+        "compounding",
+        "compounded",
+        "compounder",
+        "compounders"
+      ]
+    },
+    {
+      "nome": "Receita e controle especial",
+      "area": "regulatorio",
+      "peso": 2,
+      "termos": [
+        "controle especial",
+        "sob controle",
+        "sipeagro",
+        "receita veterinaria",
+        "notificacao de receita",
+        "notificacao de receita veterinaria",
+        "receituario",
+        "prescricao veterinaria",
+        "prescricoes",
+        "substancias controladas",
+        "veterinary prescribing",
+        "controlled substance",
+        "controlled substances"
+      ]
+    },
+    {
+      "nome": "Antimicrobianos",
+      "area": "regulatorio",
+      "peso": 2,
+      "termos": [
+        "antimicrobiano",
+        "antimicrobianos",
+        "antibiotico",
+        "antibioticos",
+        "antimicrobial",
+        "antimicrobials",
+        "antibiotic",
+        "antibiotics",
+        "resistencia antimicrobiana"
+      ]
+    },
+    {
+      "nome": "Registro e fiscalização",
+      "area": "regulatorio",
+      "peso": 1,
+      "termos": [
+        "fiscalizacao",
+        "registro de estabelecimento",
+        "registro de estabelecimentos",
+        "estabelecimentos relacionados",
+        "registro de produtos veterinarios",
+        "warning letter",
+        "regulacao",
+        "vigilancia sanitaria",
+        "processos administrativos",
+        "registro de medicamentos",
+        "medicamentos genericos",
+        "similares intercambiaveis",
+        "fda approval",
+        "fda approves",
+        "fda ends approval",
+        "conditional approval",
+        "distribuicao de produtos veterinarios"
+      ]
+    },
+    {
+      "nome": "Recall e qualidade",
+      "area": "regulatorio",
+      "peso": 1,
+      "consequencia": "trata de recall ou de falha de qualidade",
+      "termos": [
+        "recall",
+        "recalls",
+        "recalled",
+        "recolhimento",
+        "medicamentos falsificados",
+        "desvio de qualidade"
+      ]
+    },
+    {
+      "nome": "Franquias e redes",
+      "area": "expansao",
+      "peso": 2,
+      "termos": [
+        "franquia",
+        "franquias",
+        "franqueado",
+        "franqueados",
+        "franqueadora",
+        "franchising",
+        "franchise"
+      ]
+    },
+    {
+      "nome": "Lojas e território",
+      "area": "expansao",
+      "peso": 1,
+      "termos": [
+        "novas lojas",
+        "nova loja",
+        "nova unidade",
+        "abertura de lojas",
+        "mil lojas",
+        "expansao da rede",
+        "veterinary desert",
+        "expansao nacional",
+        "novas unidades",
+        "amplia rede"
+      ]
+    },
+    {
+      "nome": "Transdérmicos",
+      "area": "pd",
+      "peso": 2,
+      "termos": [
+        "transdermico",
+        "transdermica",
+        "transdermicos",
+        "transdermicas",
+        "transdermal",
+        "transdermally"
+      ]
+    },
+    {
+      "nome": "Formas farmacêuticas",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "forma farmaceutica",
+        "formas farmaceuticas",
+        "palatabilidade",
+        "palatavel",
+        "palatability",
+        "palatable",
+        "drug delivery",
+        "delivery methods",
+        "dosage form",
+        "dosage forms",
+        "suspensao oral",
+        "oral suspension",
+        "pour on",
+        "spray",
+        "dissolvable",
+        "chewable",
+        "chewables",
+        "mastigavel",
+        "mastigaveis"
+      ]
+    },
+    {
+      "nome": "Terapias personalizadas",
+      "area": "pd",
+      "peso": 2,
+      "termos": [
+        "personalizada",
+        "personalizadas",
+        "personalizado",
+        "personalizados",
+        "individualizada",
+        "individualizado",
+        "therapeutic drug monitoring",
+        "dose individual",
+        "personalized medicine"
+      ]
+    },
+    {
+      "nome": "Medicamentos emergentes",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "canetas emagrecedoras",
+        "glp 1",
+        "semaglutida",
+        "liraglutida",
+        "tirzepatida",
+        "cannabis",
+        "canabidiol",
+        "cannabidiol",
+        "gs 441524",
+        "terapia celular",
+        "anticorpo monoclonal",
+        "anticorpos monoclonais",
+        "monoclonal antibody",
+        "monoclonal antibodies"
+      ]
+    },
+    {
+      "nome": "Nutracêuticos e suplementos",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "suplemento",
+        "suplementos",
+        "suplementacao",
+        "nutraceutico",
+        "nutraceuticos",
+        "supplement",
+        "supplements",
+        "nutraceutical",
+        "nutraceuticals",
+        "melatonin"
+      ]
+    },
+    {
+      "nome": "Dermatologia",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "dermatologia",
+        "dermatite",
+        "dermatites",
+        "dermatologico",
+        "dermatology",
+        "dermatitis",
+        "prurido",
+        "esporotricose"
+      ]
+    },
+    {
+      "nome": "Oftalmologia",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "oftalmologia",
+        "oftalmico",
+        "oftalmica",
+        "colirio",
+        "ophthalmic",
+        "ophthalmology",
+        "dry eye",
+        "ocular"
+      ]
+    },
+    {
+      "nome": "Geriatria",
+      "area": "pd",
+      "peso": 1,
+      "termos": [
+        "geriatria",
+        "geriatrico",
+        "geriatrica",
+        "geriatricos",
+        "geriatric",
+        "cao idoso",
+        "caes idosos",
+        "gato idoso",
+        "gatos idosos",
+        "pet idoso",
+        "pets idosos",
+        "animal idoso",
+        "animais idosos",
+        "senior dogs",
+        "senior cats",
+        "senior pets"
+      ]
+    },
+    {
+      "nome": "Felinos",
+      "area": "pd",
+      "peso": 0,
+      "termos": [
+        "felino",
+        "felinos",
+        "felina",
+        "felinas",
+        "feline",
+        "medicina felina"
+      ]
+    },
+    {
+      "nome": "Exóticos e silvestres",
+      "area": "pd",
+      "peso": 0,
+      "termos": [
+        "silvestre",
+        "silvestres",
+        "animais exoticos",
+        "pets nao convencionais",
+        "wildlife",
+        "wild life",
+        "exotic animals",
+        "guinea pig",
+        "guinea pigs",
+        "rainbow trout"
+      ]
+    },
+    {
+      "nome": "Venda de medicamentos",
+      "area": "comercial",
+      "peso": 1,
+      "termos": [
+        "medicamento veterinario",
+        "medicamentos veterinarios",
+        "medicamento pet",
+        "medicamentos pet",
+        "farmacia veterinaria",
+        "farmacias veterinarias",
+        "compra de medicamentos",
+        "jornada do medicamento",
+        "veterinary pharmacy",
+        "pet medications",
+        "pet meds",
+        "mail order",
+        "online pharmacy",
+        "online pharmacies"
+      ]
+    },
+    {
+      "nome": "Consumo e marketing pet",
+      "area": "marketing",
+      "peso": 0,
+      "termos": [
+        "varejo pet",
+        "varejo alimentar",
+        "pet shop",
+        "pet shops",
+        "conquistar clientes",
+        "clientes",
+        "fidelizacao",
+        "marca propria"
+      ]
+    },
+    {
+      "nome": "Tamanho do mercado",
+      "area": "estrategia",
+      "peso": 0,
+      "termos": [
+        "mercado pet",
+        "populacao pet",
+        "setor pet",
+        "faturamento",
+        "ranking"
+      ]
+    },
+    {
+      "nome": "Dólar, impostos e custos",
+      "area": "suprimentos",
+      "peso": 1,
+      "consequencia": "mexe em custo ou abastecimento",
+      "termos": [
+        "dolar",
+        "cambio",
+        "tarifa",
+        "tarifas",
+        "taxacao",
+        "reforma tributaria",
+        "importacao de insumos",
+        "custos da industria",
+        "precos de medicamentos",
+        "customs requirements"
+      ]
+    },
+    {
+      "nome": "Falta de insumos",
+      "area": "suprimentos",
+      "peso": 2,
+      "consequencia": "mexe em custo ou abastecimento",
+      "termos": [
+        "desabastecimento",
+        "falta de medicamentos",
+        "falta de insumos",
+        "medicamentos em falta",
+        "drug shortage",
+        "drug shortages",
+        "backorder"
+      ]
+    }
+  ]
+}

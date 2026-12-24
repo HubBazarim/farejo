@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farejo</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="app">
+    <aside class="lateral">
+      <a class="marca-farejo" href="#visao" title="Ir para a visão geral">
+        <img src="icone.svg" alt="" width="34" height="34">
+        <span>Farejo</span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Áreas"></nav>
+      <button class="recolher" id="recolher" type="button"></button>
+    </aside>
+
+    <div>
+      <header class="cabecalho">
+        <a class="visao-de" id="visao-de" href="#configuracoes" title="Trocar a empresa"></a>
+        <form class="busca" id="busca" role="search" autocomplete="off">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="m11.5 11.5 4.5 4.5"/></svg>
+          <input type="search" id="busca-termo" maxlength="80" aria-label="Buscar em todo o Farejo"
+                 placeholder="Buscar empresa, cidade, notícia, norma ou estudo">
+          <div class="busca-painel" id="busca-painel" hidden></div>
+        </form>
+        <a class="situacao" id="situacao" href="#fontes" title="Ver o estado das fontes" aria-live="polite"></a>
+        <a class="sino" id="sino" href="#eventos?aba=alertas" aria-label="Alertas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>
+          <b id="sino-total" hidden></b>
+        </a>
+        <button class="botao botao-secundario" id="exportar-semana" type="button"
+                title="Baixa um arquivo com as novidades mais relevantes, pronto para o Claude Pro">Exportar lote</button>
+        <button class="botao" id="coletar" type="button">Coletar agora</button>
+      </header>
+
+      <main id="conteudo" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="barra-lote" id="barra-lote" hidden>
+    <p id="barra-lote-texto" aria-live="polite"></p>
+    <button class="botao botao-secundario" id="limpar-selecao" type="button">Limpar seleção</button>
+    <button class="botao" id="exportar" type="button">Exportar selecionados</button>
+  </div>
+
+  <div id="avisos" role="status" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para usar o Farejo.</noscript>
+</body>
+</html>
