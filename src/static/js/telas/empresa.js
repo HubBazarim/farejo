@@ -16,9 +16,10 @@ export function escolhaEmpresa({ botao, aoTrocar }) {
     el("span", { class: "opcao-nome" }, el("strong", {}, nome), el("span", { class: "nota" }, nota)),
     leituras);
   const formulario = el("form", { class: "opcoes" },
-    el("div", { class: "opcoes-topo", "aria-hidden": "true" }, el("span", {}, "O que o Farejo lê no site de cada uma"), LEITURAS.map(([, nome]) => el("span", {}, nome))),
+    el("p", { class: "nota" }, "As colunas mostram o que o Farejo consegue buscar no site de cada empresa. “Sem dados” quer dizer que ele não consegue, e não que a empresa não tenha."),
+    el("div", { class: "opcoes-topo", "aria-hidden": "true" }, el("span", {}, "Empresa"), LEITURAS.map(([, nome]) => el("span", {}, nome))),
     minha.opcoes.map((o) => linha(o.nome, o.nome, TIPOS[o.tipo],
-      LEITURAS.map(([chave, nome]) => el("span", { class: `leitura${o[chave] ? " lida" : ""}`, "aria-label": `${nome}: ${o[chave] ? "lê" : "não lê"}` }, o[chave] ? "Lê" : "Não lê")))),
+      LEITURAS.map(([chave, nome]) => el("span", { class: `leitura${o[chave] ? " lida" : ""}`, "aria-label": `${nome}: ${o[chave] ? "disponível" : "sem dados"}` }, o[chave] ? "Disponível" : "Sem dados")))),
     linha(SETOR, "Nenhuma, quero ver o setor inteiro", "O ranking de cidades não desconta lojas próprias", null),
     el("p", { class: "nota" }, "Sem a lista de lojas, o ranking de cidades fica incompleto. Sem as formas, não há comparação de portfólio."),
     el("details", {}, el("summary", {}, "Minha empresa não está na lista"),
