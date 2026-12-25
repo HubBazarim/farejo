@@ -307,7 +307,7 @@ ser feita e não divulgada.
 
 ### Páginas vigiadas
 
-Código: `src/paginas.py`. Endereço: `/api/paginas`. Telas: *Inteligência competitiva*, aba *Mudanças nas páginas*, e a
+Código: `src/paginas.py`. Endereço: `/api/paginas`. Telas: *Concorrentes*, aba *Mudanças nas páginas*, e a
 ficha de cada empresa.
 
 - **Primeira leitura:** é só a base de comparação e não gera aviso.
