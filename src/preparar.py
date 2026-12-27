@@ -67,6 +67,8 @@ def conceder(conexao: psycopg.Connection) -> None:
         sql.SQL("GRANT DELETE ON {} TO {}").format(tabelas(RECALCULADAS), nome),
         sql.SQL("REVOKE UPDATE ON {} FROM {}").format(tabelas(SO_ACRESCENTA), nome),
         sql.SQL("REVOKE INSERT, UPDATE ON {} FROM {}").format(tabelas(SO_LEITURA), nome),
+        # Uma consulta presa não pode ocupar o banco para sempre. Nenhuma do Farejo chega perto disso.
+        sql.SQL("ALTER ROLE {} SET statement_timeout = '120s'").format(nome),
     ):
         conexao.execute(comando)
 

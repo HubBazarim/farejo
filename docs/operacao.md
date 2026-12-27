@@ -140,3 +140,20 @@ os dados, antes copie a pasta `backups` para outro lugar. Depois, na pasta do pr
 3. Apague a pasta do projeto.
 
 O Docker Desktop e a imagem oficial do PostgreSQL continuam instalados, porque outros projetos podem usá-los.
+
+## Demonstração na internet
+
+A pasta `vitrine/` monta uma cópia das telas com um retrato fixo dos dados. Ela só tem arquivos: não usa banco nem
+servidor, e nada do que a pessoa faz é gravado. Com o Farejo no ar, na pasta do projeto:
+
+```powershell
+python vitrine/gerar.py ../farejo-vitrine
+```
+
+O programa copia o banco para outro, temporário, trabalha só nessa cópia e a apaga no fim. Leva pouco mais de um minuto.
+
+Ficam de fora textos de matérias e estudos, autores, titulares que são pessoas, nomes de farmácias que não são de rede,
+decisões, verificações, análises importadas e vagas. Se algo assim escapar, ou se uma tela mudar e uma troca de texto
+não encaixar mais, o programa para e diz onde.
+
+Gerar não publica. O endereço na internet só muda quando a pasta gerada é enviada de novo.

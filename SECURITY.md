@@ -27,6 +27,8 @@ Outros programas e contêineres **deste computador** alcançam o endereço do Fa
 - Outros sites não leem os dados pelo navegador, a menos que estejam em `CORS_ORIGINS`.
 - A aplicação entra no banco com um usuário comum: não cria nem apaga tabelas, não apaga eventos e não altera o
   histórico. O administrador só é usado para preparar o banco, testar, fazer backup e restaurar.
+- Uma consulta da aplicação ao banco é interrompida depois de 2 minutos.
+- O contêiner da aplicação não grava no próprio disco, só em uma pasta temporária, e não tem poderes especiais.
 - A ligação com o Claude usa outro usuário, que só lê, em um contêiner sem internet e sem porta.
 - A coleta só acessa `http` e `https` na internet, nunca a rede interna.
 - Texto de sites nunca vira HTML na tela nem fórmula na planilha, e só endereços da web viram link.
@@ -34,6 +36,8 @@ Outros programas e contêineres **deste computador** alcançam o endereço do Fa
   farmácias.
 - Senhas ficam só no `.env`, que não é versionado.
 - Erros técnicos vão para o log; a tela mostra só mensagens simples.
+- A demonstração na internet é um conjunto de arquivos prontos: não tem banco, senha, cadastro nem ligação com este
+  computador. O `vitrine/gerar.py` tira dela textos de matérias, nomes de pessoas e o que foi registrado por quem usa.
 
 ## Última conferência
 
@@ -46,7 +50,15 @@ Em 24/12/2026, o código passou por quatro ferramentas, dentro do Docker:
 | `bandit` | Trechos de risco no Python de `src` | 44 avisos: 37 de SQL, 6 de XML e 1 de sorteio |
 | `semgrep` | Trechos de risco em todo o código, menos os testes | 1 aviso, o mesmo do XML |
 
-Os avisos foram conferidos e nenhum é uma falha:
+Em 27/12/2026, a revisão foi do banco:
+
+- O usuário da aplicação tentou criar, apagar e esvaziar tabelas, apagar eventos, mudar o histórico, ler senhas e
+  arquivos do servidor e virar administrador. O banco negou tudo.
+- 406 tentativas de injeção de SQL nas consultas da API não causaram erro interno, demora nem vazamento.
+- O `pip-audit` foi repetido e não achou nada.
+- Faltavam o limite de tempo das consultas e o isolamento do contêiner da aplicação. Os dois foram incluídos.
+
+Os avisos das ferramentas foram conferidos e nenhum é uma falha:
 
 - **SQL:** o texto montado é sempre fixo, escrito no código. O que a pessoa digita vai separado, como parâmetro.
 - **XML:** os dois ataques conhecidos são recusados, e `tests/test_ajustes.py` prova isso.

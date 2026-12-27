@@ -66,6 +66,12 @@ services:
       # Usuário comum: lê e grava os dados, mas não cria nem apaga tabelas ou bancos.
       PGUSER: farejo_app
       PGPASSWORD: ${APP_DB_PASSWORD}
+    # O programa não altera os próprios arquivos nem ganha poderes no contêiner.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Memória para os arquivos temporários da coleta: o do INPI, aberto, pode passar de 100 MB.
+    tmpfs: ["/tmp:size=1g,mode=1777"]
     volumes:
       # Permite editar o catálogo de fontes sem reconstruir a imagem.
       - ./config:/app/config:ro

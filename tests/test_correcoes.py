@@ -342,6 +342,10 @@ class TestUsuarioComum(unittest.TestCase):
                     (psycopg.errors.InsufficientPrivilege), msg=comando):
                 conexao.execute(comando)
 
+    def test_consulta_presa_tem_limite_de_tempo(self):
+        with psycopg.connect() as conexao:
+            self.assertEqual(conexao.execute("SHOW statement_timeout").fetchone()[0], "2min")
+
     def test_senha_curta_e_recusada(self):
         with psycopg.connect() as conexao, self.assertRaises(ValueError):
             preparar.criar_usuario(conexao, "curta")
