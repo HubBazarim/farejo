@@ -4,6 +4,8 @@ Com o Farejo no ar, na pasta do projeto:
 
     python vitrine/gerar.py ../farejo-vitrine
 
+Com --telas no fim, refaz só as telas e mantém os dados da última montagem.
+
 1. Copia o banco para outro, temporário, e trabalha só nele (vitrine/dados.py).
 2. Tira textos de terceiros, nomes de pessoas e o que foi registrado por quem usa.
 3. Copia as telas e troca o que depende do servidor.
@@ -67,6 +69,8 @@ TROCAS = {
         ('"empresa preferencias backup"', '"empresa preferencias"'),
     ],
     "js/telas/visao.js": [
+        ('import { botaoArquivo } from "../arquivos.js";', 'import { botaoArquivo } from "../arquivos.js";\nimport { boasVindas } from "../vitrine-telas.js";'),
+        ('    titulo("O mercado hoje",', '    boasVindas(),\n    titulo("O mercado hoje",'),
         ("vazio(`Essa leitura vem da análise no Claude Pro, e nenhuma foi importada ${briefings.length ? \"para esta visão\""
          " : \"ainda\"}. Exporte o lote da semana, analise e traga a resposta.`,", f'vazio("{SO_INSTALADO}",'),
         ('href: "#analises" }, "Abrir as análises")', 'href: "#analises" }, "Ver como funciona")'),
@@ -146,6 +150,17 @@ CORTES = {
 ESTILO = """/* Só da vitrine. */
 .demonstracao { padding: 9px 28px; background: var(--mata); color: var(--mata-texto); font-size: .88rem; }
 .demonstracao strong { font-weight: 600; }
+.boas-vindas { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: 26px; padding: 20px 24px; border-radius: var(--raio); background: var(--osso); color: var(--mata); }
+.boas-vindas h2 { font-size: 1.3rem; }
+.boas-vindas p { max-width: 78ch; margin-top: 6px; }
+.boas-vindas-acoes { display: flex; flex: none; gap: 10px; }
+.boas-vindas .botao { background: var(--mata); color: var(--mata-texto); }
+.boas-vindas .botao:hover { background: var(--mata-clara); }
+.boas-vindas .botao-secundario { border-color: var(--mata); background: transparent; color: var(--mata); }
+.boas-vindas .botao-secundario:hover { background: #dfd3ba; }
+.boas-vindas :focus-visible { outline-color: var(--mata); }
+@media (max-width: 1320px) { .boas-vindas-acoes { flex-direction: column; align-items: stretch; } .boas-vindas-acoes .botao { justify-content: center; } }
+@media print { .boas-vindas { display: none; } }
 .evento { grid-template-columns: 92px minmax(0, 1fr) 210px; }
 .oportunidade { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
 .menu-curto .demonstracao { padding-inline: 28px; }
@@ -177,7 +192,15 @@ def tirar_retrato() -> dict:
         no_banco(APAGAR)
     if feito.returncode:
         raise SystemExit("O retrato não foi gerado. Veja a mensagem acima.")
-    return json.loads(feito.stdout)
+    return json.loads(feito.stdout) | {"gerado_em": date.today().isoformat()}
+
+
+def reler_retrato(destino: Path) -> dict:
+    """O retrato da última montagem, para mudar só as telas."""
+    pasta = destino / "public/retrato"
+    return json.loads((pasta / "indice.json").read_text(encoding="utf-8")) | {
+        "arquivos": {a.stem: a.read_text(encoding="utf-8") for a in pasta.glob("*.json") if a.stem != "indice"},
+        "planilha": base64.b64encode((pasta / "farejo-expansao.xlsx").read_bytes()).decode()}
 
 
 def trocar(nome: str, texto: str) -> str:
@@ -201,8 +224,12 @@ def montar(destino: Path, retrato: dict) -> None:
         if not (pasta / "retrato/indice.json").exists():
             raise SystemExit(f"{pasta} já existe e não é uma vitrine. Escolha outra pasta.")
         shutil.rmtree(pasta)
-    datas = {"coleta": datetime.fromisoformat(retrato["coletado_em"]).strftime("%d/%m/%Y"),
-             "geracao": date.today().strftime("%d/%m/%Y")}
+    datas = {nome: datetime.fromisoformat(retrato[campo]).strftime("%d/%m/%Y")
+             for nome, campo in (("coleta", "coletado_em"), ("geracao", "gerado_em"))}
+
+    def datar(texto: str) -> str:
+        return re.sub(r"\{(coleta|geracao)\}", lambda m: datas[m[1]], texto)
+
     origem = RAIZ / "src/static"
     for arquivo in (a for a in origem.rglob("*") if a.is_file()):
         nome = arquivo.relative_to(origem).as_posix()
@@ -213,10 +240,11 @@ def montar(destino: Path, retrato: dict) -> None:
             continue
         texto = trocar(nome, arquivo.read_text(encoding="utf-8"))
         if nome == "index.html":
-            texto = re.sub(r"\{(coleta|geracao)\}", lambda m: datas[m[1]], texto)
+            texto = datar(texto)
         novo.write_text(texto, encoding="utf-8", newline="\n")
     shutil.copyfile(RAIZ / "vitrine/vitrine.js", pasta / "js/vitrine.js")
-    shutil.copyfile(RAIZ / "vitrine/telas.js", pasta / "js/vitrine-telas.js")
+    (pasta / "js/vitrine-telas.js").write_text(
+        datar((RAIZ / "vitrine/telas.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     shutil.copyfile(RAIZ / "LICENSE", pasta / "LICENSE.txt")
     (pasta / "vitrine.css").write_text(ESTILO, encoding="utf-8", newline="\n")
     (pasta / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8", newline="\n")
@@ -225,7 +253,8 @@ def montar(destino: Path, retrato: dict) -> None:
     pasta_retrato.mkdir()
     for nome, texto in retrato["arquivos"].items():
         (pasta_retrato / f"{nome}.json").write_text(texto, encoding="utf-8", newline="\n")
-    (pasta_retrato / "indice.json").write_text(json.dumps({"visoes": retrato["visoes"]}, ensure_ascii=False), encoding="utf-8")
+    (pasta_retrato / "indice.json").write_text(json.dumps(
+        {campo: retrato[campo] for campo in ("coletado_em", "gerado_em", "visoes")}, ensure_ascii=False), encoding="utf-8")
     (pasta_retrato / "farejo-expansao.xlsx").write_bytes(base64.b64decode(retrato["planilha"]))
 
     def regra(caminho: str, valores: dict) -> dict:
@@ -242,6 +271,7 @@ def montar(destino: Path, retrato: dict) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Uso: python vitrine/gerar.py <pasta de saída>")
-    montar(Path(sys.argv[1]).resolve(), tirar_retrato())
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--telas"]):
+        raise SystemExit("Uso: python vitrine/gerar.py <pasta de saída> [--telas]")
+    saida = Path(sys.argv[1]).resolve()
+    montar(saida, reler_retrato(saida) if sys.argv[2:] else tirar_retrato())

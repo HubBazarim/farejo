@@ -150,7 +150,8 @@ servidor, e nada do que a pessoa faz é gravado. Com o Farejo no ar, na pasta do
 python vitrine/gerar.py ../farejo-vitrine
 ```
 
-O programa copia o banco para outro, temporário, trabalha só nessa cópia e a apaga no fim. Leva pouco mais de um minuto.
+O programa copia o banco para outro, temporário, trabalha só nessa cópia e a apaga no fim. Leva pouco mais de um minuto. Para
+mudar só as telas e manter os dados, acrescente `--telas`.
 
 Ficam de fora textos de matérias e estudos, autores, titulares que são pessoas, nomes de farmácias que não são de rede,
 decisões, verificações, análises importadas e vagas. Se algo assim escapar, ou se uma tela mudar e uma troca de texto

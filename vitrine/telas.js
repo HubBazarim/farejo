@@ -1,12 +1,28 @@
 // Vitrine: as telas que só existem na demonstração.
 
-import { el } from "./base.js";
+import { el, guardar, preferencias } from "./base.js";
 import { grade, painel } from "./componentes.js";
 
 const CODIGO = "https://github.com/HubBazarim/farejo";
 
 const instalar = (texto = "Instalar o Farejo", classe = "botao") =>
   el("a", { class: classe, href: CODIGO, target: "_blank", rel: "noopener noreferrer" }, texto);
+
+/** Aparece no topo da tela inicial até a pessoa fechar. A escolha fica só no navegador dela. */
+export function boasVindas() {
+  if (preferencias().boasVindas) return null;
+  const aviso = el("section", { class: "boas-vindas", "aria-labelledby": "boas-vindas-titulo" },
+    el("div", {},
+      el("h2", { id: "boas-vindas-titulo" }, "Você está vendo uma demonstração do Farejo"),
+      el("p", {}, "Os dados são reais, coletados em {coleta}, e não se atualizam aqui. O Farejo é um projeto pessoal, gratuito e de código aberto. Instalado no seu computador, ele busca dados novos quando você pedir ou uma vez por semana.")),
+    el("div", { class: "boas-vindas-acoes" }, instalar(),
+      el("button", { class: "botao botao-secundario", type: "button", onclick: () => {
+        guardar({ boasVindas: "vista" });
+        aviso.remove();
+        document.querySelector("main").focus({ preventScroll: true });
+      } }, "Explorar a demonstração")));
+  return aviso;
+}
 
 export async function comoAnalisar() {
   const passos = [
