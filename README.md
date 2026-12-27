@@ -4,6 +4,9 @@ O Farejo acompanha o mercado brasileiro de **farmácias de manipulação veterin
 das redes, órgãos oficiais e publicações científicas e responde, em português simples: onde expandir, o que os
 concorrentes estão fazendo, que fórmulas surgem e que regras e custos mudam.
 
+**[Veja a demonstração](https://farejo-vitrine.vercel.app)**, com dados de 24/12/2026. Ela só serve para consulta e não se atualiza sozinha. Use em
+um computador.
+
 ![Tela inicial do Farejo, com a visão do setor inteiro](docs/imagens/visao-geral.jpg)
 
 - **Você escolhe a sua empresa**, e as outras viram concorrentes. Também dá para ver o setor inteiro.
