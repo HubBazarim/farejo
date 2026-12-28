@@ -281,8 +281,8 @@ def montar(destino: Path, retrato: dict) -> None:
     (destino / "vercel.json").write_text(json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json",
         "framework": None, "buildCommand": None, "installCommand": None, "outputDirectory": "public",
-        "redirects": [{"source": "/:caminho*", "has": [{"type": "host", "value": antigo}],
-                       "destination": f"{ENDERECO}/:caminho*", "permanent": True} for antigo in ENDERECOS_ANTIGOS],
+        "redirects": [{"source": "/(.*)", "has": [{"type": "host", "value": antigo}],
+                       "destination": f"{ENDERECO}/$1", "permanent": True} for antigo in ENDERECOS_ANTIGOS],
         "headers": [regra("/(.*)", CABECALHOS),
                     # O nome do arquivo muda junto com o conteúdo.
                     regra("/retrato/([0-9a-f]{16}).json", {"Cache-Control": "public, max-age=31536000, immutable"})],
