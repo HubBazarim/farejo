@@ -22,11 +22,15 @@ function mostrarDica({ titulo, linhas = [], nota }, x, y) {
 }
 
 export function esconderDica() { caixaDica.hidden = true; }
+addEventListener("pointerdown", esconderDica, true);
+addEventListener("scroll", esconderDica, { capture: true, passive: true });
 
 export function comDica(no, conteudo) {
   const ler = typeof conteudo === "function" ? conteudo : () => conteudo;
   no.addEventListener("pointermove", (e) => mostrarDica(ler(e), e.clientX, e.clientY));
-  no.addEventListener("pointerleave", esconderDica);
+  // No toque não há passar o mouse: a dica abre no toque e fecha no próximo, ou ao rolar.
+  no.addEventListener("pointerup", (e) => { if (e.pointerType === "touch") mostrarDica(ler(e), e.clientX, e.clientY); });
+  no.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") esconderDica(); });
   no.addEventListener("focus", (e) => {
     if (!no.matches(":focus-visible")) return;
     const r = no.getBoundingClientRect();

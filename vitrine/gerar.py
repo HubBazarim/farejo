@@ -25,6 +25,13 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 COMPOSE = ["docker", "compose", "-f", str(RAIZ / "docker-compose.yml")]
 CODIGO = "https://github.com/HubBazarim/farejo"
+NOME = "Farejo Vet"
+ENDERECO = "https://farejo-vet.vercel.app"
+# Endereços anteriores, que levam ao novo.
+ENDERECOS_ANTIGOS = ["farejo-vitrine.vercel.app"]
+TITULO = f"{NOME}: mercado de farmácias de manipulação veterinária"
+DESCRICAO = ("Dados públicos sobre farmácias de manipulação veterinária no Brasil: redes e franquias, lojas por cidade,"
+             " cidades para expandir, regras do MAPA e tendências.")
 
 APAGAR = 'psql -q -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE IF EXISTS farejo_vitrine WITH (FORCE)"'
 COPIAR = (f'{APAGAR} && createdb -U "$POSTGRES_USER" farejo_vitrine && pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"'
@@ -34,16 +41,18 @@ COPIAR = (f'{APAGAR} && createdb -U "$POSTGRES_USER" farejo_vitrine && pg_dump -
 SO_INSTALADO = "Essa leitura vem da análise no Claude, que fica só no Farejo instalado."
 TROCAS = {
     "index.html": [
-        ("<title>Farejo</title>", "<title>Farejo: demonstração</title>\n  <meta name=\"description\" content=\"Inteligência"
-         " de mercado para farmácias de manipulação veterinária, com dados públicos.\">\n"
-         "  <meta name=\"robots\" content=\"noindex\">"),
+        ("<title>Farejo</title>", f'<title>{TITULO}</title>\n  <meta name="description" content="{DESCRICAO}">\n'
+         f'  <link rel="canonical" href="{ENDERECO}/">\n  <meta property="og:type" content="website">\n'
+         f'  <meta property="og:locale" content="pt_BR">\n  <meta property="og:url" content="{ENDERECO}/">\n'
+         f'  <meta property="og:title" content="{TITULO}">\n  <meta property="og:description" content="{DESCRICAO}">'),
+        ("<span>Farejo</span>", f"<span>{NOME}</span>"),
         ('<link rel="stylesheet" href="estilo.css">', '<link rel="stylesheet" href="estilo.css">\n'
          '  <link rel="stylesheet" href="vitrine.css">'),
         ('      <header class="cabecalho">', '      <p class="demonstracao"><strong>Demonstração.</strong> Dados públicos coletados em'
          ' {coleta}; prazos contados em {geracao}. Nada aqui se atualiza nem é gravado.</p>\n      <header class="cabecalho">'),
         ('id="exportar-semana" type="button"', 'id="exportar-semana" type="button" hidden'),
         ('<button class="botao" id="coletar" type="button">Coletar agora</button>',
-         f'<button id="coletar" type="button" hidden></button>\n        <a class="botao" href="{CODIGO}" target="_blank"'
+         f'<button id="coletar" type="button" hidden></button>\n        <a class="botao instalar" href="{CODIGO}" target="_blank"'
          ' rel="noopener noreferrer">Instalar o Farejo</a>'),
     ],
     "app.js": [
@@ -161,9 +170,14 @@ ESTILO = """/* Só da vitrine. */
 .boas-vindas :focus-visible { outline-color: var(--mata); }
 @media (max-width: 1320px) { .boas-vindas-acoes { flex-direction: column; align-items: stretch; } .boas-vindas-acoes .botao { justify-content: center; } }
 @media print { .boas-vindas { display: none; } }
-.evento { grid-template-columns: 92px minmax(0, 1fr) 210px; }
-.oportunidade { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+@media screen and (min-width: 901px) { .evento { grid-template-columns: 92px minmax(0, 1fr) 210px; } }
+@media screen and (min-width: 1181px) { .oportunidade { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); } }
 .menu-curto .demonstracao { padding-inline: 28px; }
+@media screen and (max-width: 900px) {
+  .demonstracao, .menu-curto .demonstracao { padding: 8px 12px; font-size: .8rem; }
+  .cabecalho .instalar { display: none; }
+  .boas-vindas { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 18px; padding: 16px; }
+}
 @media print { .demonstracao { padding: 0 0 6px; background: none; color: inherit; } }
 """
 
@@ -175,7 +189,6 @@ CABECALHOS = {
     "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Strict-Transport-Security": "max-age=63072000",
-    "X-Robots-Tag": "noindex",
 }
 
 
@@ -247,7 +260,12 @@ def montar(destino: Path, retrato: dict) -> None:
         datar((RAIZ / "vitrine/telas.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     shutil.copyfile(RAIZ / "LICENSE", pasta / "LICENSE.txt")
     (pasta / "vitrine.css").write_text(ESTILO, encoding="utf-8", newline="\n")
-    (pasta / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8", newline="\n")
+    (pasta / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ENDERECO}/sitemap.xml\n", encoding="utf-8",
+                                      newline="\n")
+    (pasta / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{ENDERECO}/</loc><lastmod>{retrato['gerado_em']}</lastmod></url>\n</urlset>\n",
+        encoding="utf-8", newline="\n")
 
     pasta_retrato = pasta / "retrato"
     pasta_retrato.mkdir()
@@ -263,6 +281,8 @@ def montar(destino: Path, retrato: dict) -> None:
     (destino / "vercel.json").write_text(json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json",
         "framework": None, "buildCommand": None, "installCommand": None, "outputDirectory": "public",
+        "redirects": [{"source": "/:caminho*", "has": [{"type": "host", "value": antigo}],
+                       "destination": f"{ENDERECO}/:caminho*", "permanent": True} for antigo in ENDERECOS_ANTIGOS],
         "headers": [regra("/(.*)", CABECALHOS),
                     # O nome do arquivo muda junto com o conteúdo.
                     regra("/retrato/([0-9a-f]{16}).json", {"Cache-Control": "public, max-age=31536000, immutable"})],

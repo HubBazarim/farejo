@@ -13,8 +13,8 @@ export function boasVindas() {
   if (preferencias().boasVindas) return null;
   const aviso = el("section", { class: "boas-vindas", "aria-labelledby": "boas-vindas-titulo" },
     el("div", {},
-      el("h2", { id: "boas-vindas-titulo" }, "Você está vendo uma demonstração do Farejo"),
-      el("p", {}, "Os dados são reais, coletados em {coleta}, e não se atualizam aqui. O Farejo é um projeto pessoal, gratuito e de código aberto. Instalado no seu computador, ele busca dados novos quando você pedir ou uma vez por semana.")),
+      el("h2", { id: "boas-vindas-titulo" }, "Farejo Vet: o mercado de farmácias de manipulação veterinária"),
+      el("p", {}, "Esta é uma demonstração, com dados públicos reais coletados em {coleta}, que não se atualizam aqui. O Farejo é um projeto pessoal, gratuito e de código aberto. Instalado no seu computador, ele busca dados novos quando você pedir ou uma vez por semana.")),
     el("div", { class: "boas-vindas-acoes" }, instalar(),
       el("button", { class: "botao botao-secundario", type: "button", onclick: () => {
         guardar({ boasVindas: "vista" });

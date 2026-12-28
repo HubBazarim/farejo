@@ -89,6 +89,27 @@ function montarTema() {
   aplicar(preferencias().tema === "escuro");
 }
 
+// No celular, o menu é uma gaveta que abre por cima da tela.
+function montarGaveta() {
+  const botao = porId("abrir-menu");
+  const mudar = (aberto) => {
+    document.body.classList.toggle("menu-aberto", aberto);
+    botao.setAttribute("aria-expanded", String(aberto));
+    document.querySelector(".coluna").inert = aberto;
+  };
+  const fechar = () => {
+    if (!document.body.classList.contains("menu-aberto")) return;
+    mudar(false);
+    botao.focus({ preventScroll: true });
+  };
+  botao.addEventListener("click", () => { mudar(true); porId("lateral").querySelector("a").focus(); });
+  porId("veu").addEventListener("click", fechar);
+  porId("lateral").addEventListener("click", (e) => { if (e.target.closest("a")) mudar(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+  window.addEventListener("hashchange", () => mudar(false));
+  matchMedia("(min-width: 901px)").addEventListener("change", () => mudar(false));
+}
+
 // --- Cabeçalho -----------------------------------------------------------------------
 
 async function atualizarCabecalho() {
@@ -267,6 +288,9 @@ async function navegar() {
   if (esta !== navegacaoAtual) return;
   conteudo.dataset.tom = AREAS_MENU.find(([chave]) => chave === area)?.[2] ?? "geral";
   conteudo.replaceChildren(...nos.flat().filter(Boolean));
+  // Em tela estreita as abas rolam de lado: a atual precisa aparecer.
+  const aba = conteudo.querySelector(".abas [aria-current]");
+  if (aba) aba.parentElement.scrollLeft = aba.offsetLeft - (aba.parentElement.clientWidth - aba.offsetWidth) / 2;
 }
 
 const ondeEsta = () => {
@@ -286,6 +310,7 @@ window.addEventListener("hashchange", async () => {
 
 montarTema();
 montarMenu();
+montarGaveta();
 montarBusca();
 try {
   await carregarEmpresa();
